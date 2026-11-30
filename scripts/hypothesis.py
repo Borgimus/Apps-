@@ -84,6 +84,9 @@ def historical_screen(root, h, feed, cache):
     elif h == "V1":
         from app.hypotheses.v1_implied_vs_realized import screen
         data = daily_closes(["SPY", "^VIX", "^VIX9D"], date(2000, 1, 1), date(2026, 11, 21), cache)
+    elif h == "E1":
+        from app.hypotheses.e1_multi_asset_trend import END, START, SYMBOLS, screen
+        data = daily_closes(list(SYMBOLS), START, END, cache)
     else:
         raise ValueError("No screen registered for this ID")
     return {**screen(data), "id": h, "feed": "yfinance daily",
@@ -169,7 +172,7 @@ def main():
     p.add_argument("id")
     p.add_argument("name")
     s = sub.add_parser("screen")
-    s.add_argument("id", choices=[*INTRADAY, "R1", "V1"])
+    s.add_argument("id", choices=[*INTRADAY, "R1", "V1", "E1"])
     s.add_argument("--feed", choices=["iex", "sip"])
     audit = sub.add_parser("audit-coverage", help="Find missing S1/S3 primary bars using only cached history")
     audit.add_argument("id", choices=["S1", "S3"])

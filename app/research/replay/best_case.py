@@ -71,10 +71,15 @@ def best_case(source, rule, expected, *, progress=None):
                 outcomes[exit_id] = None if result is None else {"gross_bps": result["gross_bps"]}
             arms[arm].append({"day": signal.day, "outcomes": outcomes})
 
+    prior.clear()
+    if progress:
+        progress(f"S1 best-case: replayed {len(markets)} sessions, checking the original statistics")
     candidate, control = arms[rule.id], arms[rule.control]
     original = evaluate_primary(rule, candidate, control, markets, spy_days)
     verify_original(original, expected)
     filled_candidate, filled_control, fills = fill_extremes(candidate, control)
+    if progress:
+        progress("S1 best-case: original statistics matched, evaluating the hypothetical fills")
     hypothetical = evaluate_primary(rule, filled_candidate, filled_control, markets, spy_days)
     horizons = {}
     for exit_id in EXITS:

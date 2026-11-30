@@ -7,6 +7,8 @@ import math
 
 import numpy as np
 
+BOOTSTRAP_BATCH_DRAWS = 32
+
 
 def newey_west(values, lag):
     y = np.asarray(values, dtype=float)
@@ -33,9 +35,17 @@ def block_bootstrap(values, *, block=5, draws=2000, seed=0):
         return None
     block = min(block, len(y))
     rng = np.random.default_rng(seed)
-    starts = rng.integers(0, len(y), (draws, math.ceil(len(y) / block)))
-    indices = (starts[..., None] + np.arange(block)) % len(y)
-    sampled = y[indices.reshape(draws, -1)[:, :len(y)]].mean(axis=1)
+    blocks_per_draw = math.ceil(len(y) / block)
+    offsets = np.arange(block)
+    sampled = np.empty(draws, dtype=float)
+    # Keep the seeded draw order and retain only one batch of indexed rows.
+    for first in range(0, draws, BOOTSTRAP_BATCH_DRAWS):
+        last = min(first + BOOTSTRAP_BATCH_DRAWS, draws)
+        batch_size = last - first
+        starts = rng.integers(0, len(y), (batch_size, blocks_per_draw))
+        indices = starts[..., None] + offsets
+        indices %= len(y)
+        sampled[first:last] = y[indices.reshape(batch_size, -1)[:, :len(y)]].mean(axis=1)
     return [float(v) for v in np.quantile(sampled, [0.025, 0.975])]
 
 

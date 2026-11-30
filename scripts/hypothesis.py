@@ -23,13 +23,17 @@ from app.research.replay.calibrate import frozen_parity, random_entry_rejection
 from app.research.replay.report import json_write, save_report
 from app.research.replay.sources import ArchiveSource, HistoricalSource
 
-INTRADAY = ("S1", "S2", "S3", "A3")
+INTRADAY = ("S1", "S2", "S3", "A3", "A5")
+SIP_CACHE_ONLY = {"A3", "A5"}
 
 
 def rule_for(root, h):
     if h == "A3":
         from app.hypotheses.a3_opening_gap import OpeningGap
         return OpeningGap()
+    if h == "A5":
+        from app.hypotheses.a5_etf_catchup import ETFCatchup
+        return ETFCatchup()
     from app.hypotheses.sector import sector_map
     if h == "S1":
         from app.hypotheses.s1_sector_reversal import SectorReversal
@@ -69,13 +73,16 @@ def historical_screen(root, h, feed, cache):
         from app.research.replay.study import study
 
         rule = rule_for(root, h)
-        if h == "A3" and feed != "sip":
-            raise ValueError("A3 requires its preregistered SIP feed")
-        with (AlpacaHistory(None, None, cache) if h == "A3" else history(cache)) as source:
+        cache_only = h in SIP_CACHE_ONLY
+        if cache_only and feed != "sip":
+            raise ValueError(f"{h} requires its preregistered SIP feed")
+        with (AlpacaHistory(None, None, cache) if cache_only else history(cache)) as source:
             data = study(root, intraday_source(source, rule, feed), rule, scratch_dir=cache,
                          progress=progress)
         if h == "A3":
             data["input_classifications_by_symbol"] = rule.coverage
+        if h == "A5":
+            data["input_classifications"] = rule.coverage
         return {**data, "feed": feed, "availability_model": "bar close + 60 seconds",
                 "coverage_note": "IEX volume reflects one venue" if feed == "iex" else "SIP historical bars"}
     if h == "R1":
@@ -197,9 +204,10 @@ def main():
     elif args.command == "register":
         register(ROOT, args.id, args.name)
     elif args.command == "screen":
-        if args.id == "A3" and args.feed == "iex":
-            parser.error("A3 requires its preregistered SIP feed")
-        feed = args.feed or ("sip" if args.id == "A3" else "iex")
+        cache_only = args.id in SIP_CACHE_ONLY
+        if cache_only and args.feed == "iex":
+            parser.error(f"{args.id} requires its preregistered SIP feed")
+        feed = args.feed or ("sip" if cache_only else "iex")
         show(run_screen(ROOT, args.id, feed, args.cache))
     elif args.command == "audit-coverage":
         from app.research.replay.study import coverage_audit

@@ -18,6 +18,7 @@ class SessionSpool:
         payload = {
             "symbols": list(session.symbols),
             "frozen": list(session.recorded_signals),
+            "closing_prices": session.closing_prices,
             "bars": [[b.symbol, b.start.isoformat(), b.available_at.isoformat(),
                       b.open, b.high, b.low, b.close, b.volume] for b in session.current()],
             "signals": [[s.hypothesis_id, s.symbol, s.decided_at.isoformat(), s.direction] for s in signals],
@@ -36,7 +37,7 @@ class SessionSpool:
         bars = tuple(Bar(symbol, utc(start), utc(available), *ohlcv)
                      for symbol, start, available, *ohlcv in payload["bars"])
         session = Session(day, bars, recorded_signals=tuple(payload["frozen"]),
-                          symbols=tuple(payload["symbols"]))
+                          symbols=tuple(payload["symbols"]), closing_prices=payload["closing_prices"])
         signals = tuple(HypothesisSignal(h, symbol, utc(at), direction)
                         for h, symbol, at, direction in payload["signals"])
         return session, signals

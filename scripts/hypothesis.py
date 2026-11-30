@@ -23,8 +23,13 @@ from app.research.replay.calibrate import frozen_parity, random_entry_rejection
 from app.research.replay.report import json_write, save_report
 from app.research.replay.sources import ArchiveSource, HistoricalSource
 
+INTRADAY = ("S1", "S2", "S3", "A3")
+
 
 def rule_for(root, h):
+    if h == "A3":
+        from app.hypotheses.a3_opening_gap import OpeningGap
+        return OpeningGap()
     from app.hypotheses.sector import sector_map
     if h == "S1":
         from app.hypotheses.s1_sector_reversal import SectorReversal
@@ -35,7 +40,7 @@ def rule_for(root, h):
     if h == "S3":
         from app.hypotheses.s3_relative_strength import RelativeStrength
         return RelativeStrength(sector_map(root))
-    raise ValueError("Only intraday S1–S3 use stock-bar replay")
+    raise ValueError("Only intraday hypotheses use stock-bar replay")
 
 
 def history(cache):
@@ -47,8 +52,11 @@ def history(cache):
 
 def intraday_source(history, rule, feed, *, scratch_dir=None):
     symbols = list(dict.fromkeys(("SPY", *rule.symbols)))
-    panels = history.morning_panels(symbols, date(2016, 1, 1), date(2026, 11, 21),
-                                   feed=feed, scratch_dir=scratch_dir)
+    start, end = date(2016, 1, 1), date(2026, 11, 21)
+    if rule.id == "A3":
+        return HistoricalSource(history.regular_panels(symbols, start, end, feed=feed),
+                                include_regular_close=True)
+    panels = history.morning_panels(symbols, start, end, feed=feed, scratch_dir=scratch_dir)
     return HistoricalSource(panels)
 
 
@@ -57,13 +65,17 @@ def progress(message):
 
 
 def historical_screen(root, h, feed, cache):
-    if h in {"S1", "S2", "S3"}:
+    if h in INTRADAY:
         from app.research.replay.study import study
 
         rule = rule_for(root, h)
-        with history(cache) as source:
+        if h == "A3" and feed != "sip":
+            raise ValueError("A3 requires its preregistered SIP feed")
+        with (AlpacaHistory(None, None, cache) if h == "A3" else history(cache)) as source:
             data = study(root, intraday_source(source, rule, feed), rule, scratch_dir=cache,
                          progress=progress)
+        if h == "A3":
+            data["input_classifications_by_symbol"] = rule.coverage
         return {**data, "feed": feed, "availability_model": "bar close + 60 seconds",
                 "coverage_note": "IEX volume reflects one venue" if feed == "iex" else "SIP historical bars"}
     if h == "R1":
@@ -118,8 +130,10 @@ def archive_screen(root, h, paths):
     from app.research.replay.study import study
 
     item = load_registry(root)["hypotheses"][h]
-    if item["status"] != "passed_phase1" or h not in {"S1", "S2", "S3"}:
+    if item["status"] != "passed_phase1" or h not in INTRADAY:
         raise ValueError("Only historical intraday survivors can advance to archive replay")
+    if h == "A3":
+        raise ValueError("A3 arrival replay requires prior closes on the archive's own feed")
     code = sha(root)
     verify_registration(root, h, code_sha=code)
     folder = REGISTRY.parent / h
@@ -155,8 +169,8 @@ def main():
     p.add_argument("id")
     p.add_argument("name")
     s = sub.add_parser("screen")
-    s.add_argument("id", choices=["S1", "S2", "S3", "R1", "V1"])
-    s.add_argument("--feed", default="iex", choices=["iex", "sip"])
+    s.add_argument("id", choices=[*INTRADAY, "R1", "V1"])
+    s.add_argument("--feed", choices=["iex", "sip"])
     audit = sub.add_parser("audit-coverage", help="Find missing S1/S3 primary bars using only cached history")
     audit.add_argument("id", choices=["S1", "S3"])
     audit.add_argument("--feed", required=True, choices=["iex", "sip"])
@@ -177,7 +191,10 @@ def main():
     elif args.command == "register":
         register(ROOT, args.id, args.name)
     elif args.command == "screen":
-        show(run_screen(ROOT, args.id, args.feed, args.cache))
+        if args.id == "A3" and args.feed == "iex":
+            parser.error("A3 requires its preregistered SIP feed")
+        feed = args.feed or ("sip" if args.id == "A3" else "iex")
+        show(run_screen(ROOT, args.id, feed, args.cache))
     elif args.command == "audit-coverage":
         from app.research.replay.study import coverage_audit
 

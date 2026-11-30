@@ -1,5 +1,6 @@
 from collections import deque
 from datetime import date, datetime, time, timedelta
+from pathlib import Path
 
 import pytest
 
@@ -7,7 +8,7 @@ from app.hypotheses.a3_opening_gap import OpeningGap
 from app.research.equity_observer import ET
 from app.research.replay.engine import outcome
 from app.research.replay.sources import HistoricalSource, index_current
-from app.research.replay.study import replay_day
+from app.research.replay.study import replay_day, study
 
 
 def bar(day, clock, opened, closed):
@@ -49,6 +50,11 @@ def test_a3_uses_fridays_regular_close_and_replays_the_fixed_decision_clock():
     assert result["exit_at"] == "2026-11-16T15:20:00+00:00"
     assert outcome(control, index, "30m") is None
     assert rule.coverage == {"SPY": {"candidate": 1}, "QQQ": {"control": 1}}
+
+    report = study(Path(__file__).resolve().parents[1], source, OpeningGap())
+    assert report["market_days"] == 2
+    assert report["unresolved"] == 1
+    assert report["portfolio"]["standalone"]["10"]["closed_proxies"] == 1
 
 
 def test_a3_rejects_stale_closes_missing_opening_bars_and_failed_holds():

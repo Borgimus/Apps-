@@ -155,6 +155,7 @@ def study(root, source, rule, *, archive=False, scratch_dir=None, progress=None)
 def _study(root, source, rule, spool, *, archive, progress):
     prior = deque(maxlen=20)
     markets, spy_days, signals, arms = [], [], [], defaultdict(list)
+    portfolio_days = []
     symbols_by_date = {}
     for session in source.sessions():
         markets.append(session.day)
@@ -178,7 +179,10 @@ def _study(root, source, rule, spool, *, archive, progress):
         signals.extend(primary)
         for signal in found:
             arms[arm_name(signal)].append({**record(signal, index), "day": signal.day})
-        spool.put(session, primary)
+        # A session with only late close bars can supply a reference tomorrow.
+        if index or not session.closing_prices:
+            spool.put(session, primary)
+            portfolio_days.append(session.day)
     if rule.id in {"S1", "S2"}:
         by_day = defaultdict(list)
         for signal in matched_timing(signals, symbols_by_date):
@@ -190,9 +194,10 @@ def _study(root, source, rule, spool, *, archive, progress):
                 arms["same_clock_non_signal_day"].append({**record(signal, index), "day": day})
 
     def policy_sessions(with_candidates, shared):
-        for day in markets:
+        for day in portfolio_days:
             loaded, primary = spool.get(day)
             yield policy_session(loaded, primary if with_candidates else (), shared=shared)
+    portfolio_count = len(portfolio_days)
     candidate, control = arms[rule.id], arms[rule.control]
     own, benchmark = daily(candidate, 10), daily(control, 10)
     missing = sum(r["outcomes"]["30m"] is None for r in candidate + control)
@@ -235,6 +240,6 @@ def _study(root, source, rule, spool, *, archive, progress):
             "frozen_reference_scope": "full archived universe" if archive else "historical candidate input panel",
             "observed_triggers_by_symbol": dict(Counter(s.symbol for s in signals)),
             "arms": forecast,
-            "portfolio": {"standalone": compact(scenarios(root, SizedSessions(len(markets), lambda: policy_sessions(True, False)))),
-                          "shared": compact(scenarios(root, SizedSessions(len(markets), lambda: policy_sessions(True, True)))),
-                          "frozen_reference": compact(scenarios(root, SizedSessions(len(markets), lambda: policy_sessions(False, True))))}}
+            "portfolio": {"standalone": compact(scenarios(root, SizedSessions(portfolio_count, lambda: policy_sessions(True, False)))),
+                          "shared": compact(scenarios(root, SizedSessions(portfolio_count, lambda: policy_sessions(True, True)))),
+                          "frozen_reference": compact(scenarios(root, SizedSessions(portfolio_count, lambda: policy_sessions(False, True))))}}

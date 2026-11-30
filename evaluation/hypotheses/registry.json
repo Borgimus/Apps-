@@ -61,13 +61,29 @@
     "B1": {
       "name": "SPY overnight drift",
       "preregistration": "evaluation/hypotheses/B1/preregistration.md",
-      "status": "registered",
+      "reason": "Daily screening gates failed",
+      "report_path": "evaluation/hypotheses/B1/attempts/01/report.json",
+      "status": "killed",
       "transitions": [
         {
           "at": "2026-11-30T13:46:29.694520+00:00",
           "commit": "f40addf3c1dc4fbda4530bb2fdf02985b6d120d6",
           "path": "evaluation/hypotheses/B1/preregistration.md",
           "status": "registered"
+        },
+        {
+          "at": "2026-11-30T13:47:27.670198+00:00",
+          "commit": "ce5f1d8407c4d891bc1f207bbd1c7b0ab60de284",
+          "path": "evaluation/hypotheses/B1/attempts/01/report.json",
+          "reason": null,
+          "status": "screening"
+        },
+        {
+          "at": "2026-11-30T13:47:27.671994+00:00",
+          "commit": "ce5f1d8407c4d891bc1f207bbd1c7b0ab60de284",
+          "path": "evaluation/hypotheses/B1/attempts/01/report.json",
+          "reason": "Daily screening gates failed",
+          "status": "killed"
         }
       ]
     },

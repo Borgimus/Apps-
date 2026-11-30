@@ -1,0 +1,44 @@
+{
+  "broker_entries_enabled": false,
+  "checks": {
+    "100_independent_candidate_days": true,
+    "history_at_least_five_years": true,
+    "nonnegative_net_20_bps": false,
+    "positive_net_10_bps": false,
+    "positive_temporal_splits": false,
+    "primary_outcomes_resolved": true,
+    "primary_t_at_least_three": false,
+    "year_contribution_at_most_40_percent": false
+  },
+  "code_commit": "7b7b81e165864e55e7e5a244f9423d42a3bd0c6b",
+  "evidence": {
+    "full_report_on_vps": "/root/trader-a3.w4UUCT/evaluation/hypotheses/A3/report.json",
+    "memory_peak_reported": "225.9M",
+    "registry_timestamp_basis": "Result import time",
+    "result_time": "06:51:56",
+    "run_date": "2026-11-30",
+    "service_start": "06:46:06",
+    "service_stop": "06:51:57",
+    "source": "VPS systemd journal summary",
+    "unit": "trader-a3-screen.service"
+  },
+  "feed": "sip",
+  "id": "A3",
+  "phase": "historical_screen",
+  "preregistration_commit": "7a25efc1acd894454483b9788e735f1a8c51fb74",
+  "primary": {
+    "block_bootstrap_ci_bps": [
+      -5.941625055755017,
+      5.114372548520639
+    ],
+    "candidate_days": 243,
+    "control_days": 238,
+    "mean_bps": -0.43412558920055433,
+    "n": 481,
+    "se_bps": 2.764525056080626,
+    "t": -0.157034420160413
+  },
+  "reason": "Historical screening gates failed",
+  "status": "killed",
+  "unresolved": 0
+}

@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from collections import defaultdict
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, time
 import gzip
 from itertools import groupby
@@ -55,6 +55,7 @@ class Session:
     failure_count: int = 0
     symbols: tuple[str, ...] = ()
     code_sha: str = ""
+    closing_prices: dict[str, float] = field(default_factory=dict)
 
     def arrivals(self):
         for at, group in groupby(self.bars, key=lambda bar: bar.available_at):
@@ -69,8 +70,10 @@ class BarSource(Protocol):
 
 
 class HistoricalSource:
-    def __init__(self, panel: dict[str, list[dict]] | Iterable[dict[str, list[dict]]]):
+    def __init__(self, panel: dict[str, list[dict]] | Iterable[dict[str, list[dict]]], *,
+                 include_regular_close: bool = False):
         self.panels = (panel,) if isinstance(panel, dict) else panel
+        self.include_regular_close = include_regular_close
 
     def sessions(self):
         previous = None
@@ -82,8 +85,7 @@ class HistoricalSource:
                 yield session
             del panel
 
-    @staticmethod
-    def _sessions(panel):
+    def _sessions(self, panel):
         from heapq import merge
 
         def stream(symbol, rows):
@@ -93,12 +95,21 @@ class HistoricalSource:
                 if previous is not None and start <= previous:
                     raise ValueError(f"Non-increasing historical bars for {symbol}")
                 previous = start
-                if time(9, 30) <= start.astimezone(ET).time() < time(12, 30):
+                clock = start.astimezone(ET).time()
+                is_morning = time(9, 30) <= clock < time(12, 30)
+                is_close = self.include_regular_close and clock == time(15, 55)
+                if is_morning or is_close:
                     yield Bar.from_row(symbol, row, start + INTERVAL + timedelta(seconds=60))
 
         bars = merge(*(stream(s, rows) for s, rows in panel.items()), key=lambda b: b.available_at)
         for day, group in groupby(bars, key=lambda b: b.day):
-            yield Session(day, tuple(group), symbols=tuple(panel))
+            morning, closes = [], {}
+            for bar in group:
+                if self.include_regular_close and bar.start.astimezone(ET).time() == time(15, 55):
+                    closes[bar.symbol] = bar.close
+                else:
+                    morning.append(bar)
+            yield Session(day, tuple(morning), symbols=tuple(panel), closing_prices=closes)
 
 
 class ArchiveSource:

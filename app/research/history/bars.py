@@ -158,6 +158,11 @@ class AlpacaHistory:
             if time(9, 30) <= local.time() < time(12, 30):
                 yield local.month, row
 
+    def regular_panels(self, symbols: list[str], start: date, end: date, *, feed: str):
+        """Stream regular-session bars by year, including each session's close."""
+        for first, stop in self._year_ranges(start, end):
+            yield self.bars(symbols, first, stop, feed=feed)
+
     def _monthly_morning_panels(self, symbols, start, end, feed, scratch_dir):
         with TemporaryDirectory(prefix="morning-panels-", dir=scratch_dir) as directory:
             with ExitStack() as streams:
@@ -180,14 +185,19 @@ class AlpacaHistory:
     def morning_panels(self, symbols: list[str], start: date, end: date, *,
                        feed: str, scratch_dir: Path | None = None):
         """Read yearly history, with optional disk-backed monthly replay panels."""
-        if start >= end:
-            raise ValueError("Invalid history range")
-        first = start
-        while first < end:
-            stop = min(end, date(first.year + 1, 1, 1))
+        for first, stop in self._year_ranges(start, end):
             if scratch_dir is None:
                 yield {symbol: [row for _, row in self._morning_rows(symbol, first, stop, feed)]
                        for symbol in symbols}
             else:
                 yield from self._monthly_morning_panels(symbols, first, stop, feed, scratch_dir)
+
+    @staticmethod
+    def _year_ranges(start, end):
+        if start >= end:
+            raise ValueError("Invalid history range")
+        first = start
+        while first < end:
+            stop = min(end, date(first.year + 1, 1, 1))
+            yield first, stop
             first = stop

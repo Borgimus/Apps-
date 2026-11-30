@@ -1,6 +1,7 @@
 """Alpaca five-minute stock history. The only network operation is a GET."""
 from __future__ import annotations
 
+from contextlib import ExitStack
 import gzip
 import hashlib
 import json
@@ -8,7 +9,7 @@ import math
 import os
 from datetime import date, datetime, time, timedelta, timezone
 from pathlib import Path
-from tempfile import NamedTemporaryFile
+from tempfile import NamedTemporaryFile, TemporaryDirectory
 
 import httpx
 
@@ -77,7 +78,8 @@ class AlpacaHistory:
         self.authorized = bool(key and secret)
         self.cache = cache
         headers = {"APCA-API-KEY-ID": key, "APCA-API-SECRET-KEY": secret} if self.authorized else {}
-        self.client = httpx.Client(base_url=ENDPOINT, headers=headers, timeout=25, transport=transport)
+        self.client = httpx.Client(base_url=ENDPOINT, headers=headers, timeout=25, transport=transport,
+                                   trust_env=self.authorized)
 
     def __enter__(self):
         return self
@@ -148,3 +150,44 @@ class AlpacaHistory:
                     first = stop
             panel[symbol] = rows
         return panel
+
+
+    def _morning_rows(self, symbol, start, end, feed):
+        for row in self.bars([symbol], start, end, feed=feed)[symbol]:
+            local = stamp(row["t"])
+            if time(9, 30) <= local.time() < time(12, 30):
+                yield local.month, row
+
+    def _monthly_morning_panels(self, symbols, start, end, feed, scratch_dir):
+        with TemporaryDirectory(prefix="morning-panels-", dir=scratch_dir) as directory:
+            with ExitStack() as streams:
+                files = {}
+                for symbol in symbols:
+                    for month, row in self._morning_rows(symbol, start, end, feed):
+                        if month not in files:
+                            path = Path(directory) / f"{month:02}.jsonl"
+                            files[month] = streams.enter_context(path.open("w", encoding="utf-8"))
+                        files[month].write(json.dumps((symbol, row), separators=(",", ":")) + "\n")
+
+            for path in sorted(Path(directory).iterdir()):
+                panel = {symbol: [] for symbol in symbols}
+                with path.open(encoding="utf-8") as stream:
+                    for line in stream:
+                        symbol, row = json.loads(line)
+                        panel[symbol].append(row)
+                yield panel
+
+    def morning_panels(self, symbols: list[str], start: date, end: date, *,
+                       feed: str, scratch_dir: Path | None = None):
+        """Read yearly history, with optional disk-backed monthly replay panels."""
+        if start >= end:
+            raise ValueError("Invalid history range")
+        first = start
+        while first < end:
+            stop = min(end, date(first.year + 1, 1, 1))
+            if scratch_dir is None:
+                yield {symbol: [row for _, row in self._morning_rows(symbol, first, stop, feed)]
+                       for symbol in symbols}
+            else:
+                yield from self._monthly_morning_panels(symbols, first, stop, feed, scratch_dir)
+            first = stop

@@ -29,6 +29,19 @@
         }
       ]
     },
+    "A5": {
+      "name": "QQQ catch-up relative to SPY",
+      "preregistration": "evaluation/hypotheses/A5/preregistration.md",
+      "status": "registered",
+      "transitions": [
+        {
+          "at": "2026-11-30T12:08:37.007118+00:00",
+          "commit": "26ab3fc305ea7d059f8acb1ff8e9ab565072cd15",
+          "path": "evaluation/hypotheses/A5/preregistration.md",
+          "status": "registered"
+        }
+      ]
+    },
     "B3": {
       "name": "Early-month SPY window",
       "preregistration": "evaluation/hypotheses/B3/preregistration.md",

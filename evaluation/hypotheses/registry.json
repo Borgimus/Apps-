@@ -58,6 +58,19 @@
         }
       ]
     },
+    "B1": {
+      "name": "SPY overnight drift",
+      "preregistration": "evaluation/hypotheses/B1/preregistration.md",
+      "status": "registered",
+      "transitions": [
+        {
+          "at": "2026-11-30T13:46:29.694520+00:00",
+          "commit": "f40addf3c1dc4fbda4530bb2fdf02985b6d120d6",
+          "path": "evaluation/hypotheses/B1/preregistration.md",
+          "status": "registered"
+        }
+      ]
+    },
     "B3": {
       "name": "Early-month SPY window",
       "preregistration": "evaluation/hypotheses/B3/preregistration.md",

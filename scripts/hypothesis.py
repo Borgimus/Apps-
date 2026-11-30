@@ -18,7 +18,7 @@ from dotenv import dotenv_values
 
 from app.hypotheses.registry import REGISTRY, load_registry, register, sha, transition, verify_registration
 from app.research.history.bars import AlpacaHistory, cache_root
-from app.research.history.daily import daily_closes
+from app.research.history.daily import daily_closes, daily_open_close
 from app.research.replay.calibrate import frozen_parity, random_entry_rejection
 from app.research.replay.report import json_write, save_report
 from app.research.replay.sources import ArchiveSource, HistoricalSource
@@ -97,6 +97,9 @@ def historical_screen(root, h, feed, cache):
     elif h == "B3":
         from app.hypotheses.b3_early_month import END, START, screen
         data = daily_closes(["SPY"], START, END, cache)
+    elif h == "B1":
+        from app.hypotheses.b1_overnight_drift import END, START, screen
+        data = {"SPY": daily_open_close("SPY", START, END, cache)}
     else:
         raise ValueError("No screen registered for this ID")
     return {**screen(data), "id": h, "feed": "yfinance daily",
@@ -182,7 +185,7 @@ def main():
     p.add_argument("id")
     p.add_argument("name")
     s = sub.add_parser("screen")
-    s.add_argument("id", choices=[*INTRADAY, "R1", "V1", "E1", "B3"])
+    s.add_argument("id", choices=[*INTRADAY, "R1", "V1", "E1", "B3", "B1"])
     s.add_argument("--feed", choices=["iex", "sip"])
     audit = sub.add_parser("audit-coverage", help="Find missing S1/S3 primary bars using only cached history")
     audit.add_argument("id", choices=["S1", "S3"])

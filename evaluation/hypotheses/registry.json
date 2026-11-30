@@ -32,13 +32,29 @@
     "A5": {
       "name": "QQQ catch-up relative to SPY",
       "preregistration": "evaluation/hypotheses/A5/preregistration.md",
-      "status": "registered",
+      "reason": "Historical screening gates failed",
+      "report_path": "evaluation/hypotheses/A5/attempts/01/report.json",
+      "status": "killed",
       "transitions": [
         {
           "at": "2026-11-30T12:08:37.007118+00:00",
           "commit": "26ab3fc305ea7d059f8acb1ff8e9ab565072cd15",
           "path": "evaluation/hypotheses/A5/preregistration.md",
           "status": "registered"
+        },
+        {
+          "at": "2026-11-30T13:43:03.021+00:00",
+          "commit": "dab4e611f5c6fec4eb01c8275d48139a0739188d",
+          "path": "evaluation/hypotheses/A5/attempts/01/report.json",
+          "reason": null,
+          "status": "screening"
+        },
+        {
+          "at": "2026-11-30T13:43:03.021+00:00",
+          "commit": "dab4e611f5c6fec4eb01c8275d48139a0739188d",
+          "path": "evaluation/hypotheses/A5/attempts/01/report.json",
+          "reason": "Historical screening gates failed",
+          "status": "killed"
         }
       ]
     },

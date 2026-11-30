@@ -87,6 +87,19 @@
         }
       ]
     },
+    "B2": {
+      "name": "Overnight ahead of scheduled FOMC decisions",
+      "preregistration": "evaluation/hypotheses/B2/preregistration.md",
+      "status": "registered",
+      "transitions": [
+        {
+          "at": "2026-11-30T14:07:44.390760+00:00",
+          "commit": "98eaddf3b414daf0d821b96bc68bfde8dd265d6f",
+          "path": "evaluation/hypotheses/B2/preregistration.md",
+          "status": "registered"
+        }
+      ]
+    },
     "B3": {
       "name": "Early-month SPY window",
       "preregistration": "evaluation/hypotheses/B3/preregistration.md",

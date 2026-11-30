@@ -29,6 +29,35 @@
         }
       ]
     },
+    "E1": {
+      "name": "Multi-asset trend",
+      "preregistration": "evaluation/hypotheses/E1/preregistration.md",
+      "reason": "Monthly screening gates failed",
+      "report_path": "evaluation/hypotheses/E1/attempts/01/report.json",
+      "status": "killed",
+      "transitions": [
+        {
+          "at": "2026-11-30T11:57:51.944074+00:00",
+          "commit": "65a5f69ce46c537e11de0d8270fa6c644dccb5d0",
+          "path": "evaluation/hypotheses/E1/preregistration.md",
+          "status": "registered"
+        },
+        {
+          "at": "2026-11-30T11:59:07.420227+00:00",
+          "commit": "5256ec5b64cd6ea1368965e2894f33347c8217d2",
+          "path": "evaluation/hypotheses/E1/attempts/01/report.json",
+          "reason": null,
+          "status": "screening"
+        },
+        {
+          "at": "2026-11-30T11:59:07.421950+00:00",
+          "commit": "5256ec5b64cd6ea1368965e2894f33347c8217d2",
+          "path": "evaluation/hypotheses/E1/attempts/01/report.json",
+          "reason": "Monthly screening gates failed",
+          "status": "killed"
+        }
+      ]
+    },
     "O1": {
       "evidence": "evaluation/free_equity_research_2026_10_24.md",
       "name": "Frozen IEX observer",

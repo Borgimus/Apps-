@@ -1,0 +1,217 @@
+{
+  "annual_incremental_bps": {
+    "2008": 949.1647748861076,
+    "2009": -836.7316618484289,
+    "2010": -253.59355579353206,
+    "2011": 0.0,
+    "2012": -609.5255104680442,
+    "2013": 883.9747056220592,
+    "2014": 539.7983543503692,
+    "2015": 603.2643014387183,
+    "2016": -968.8040311616841,
+    "2017": -406.3204140507093,
+    "2018": -93.24808835364242,
+    "2019": -532.7428642279508,
+    "2020": -532.9152319452746,
+    "2021": -171.79179253628212,
+    "2022": 213.1926126560425,
+    "2023": -595.136242815173,
+    "2024": -203.8035977347708,
+    "2025": -273.85281191655724,
+    "2026": -72.65517351646932
+  },
+  "annual_max_contribution": null,
+  "broker_entries_enabled": false,
+  "checks": {
+    "180_complete_months": true,
+    "nonnegative_net_20_bps": true,
+    "positive_net_10_bps": true,
+    "positive_temporal_splits": false,
+    "primary_t_at_least_three": false,
+    "selected_prices_resolved": true,
+    "year_contribution_at_most_40_percent": false
+  },
+  "code_commit": "5256ec5b64cd6ea1368965e2894f33347c8217d2",
+  "feed": "yfinance daily",
+  "first_entry": "2008-02-01",
+  "id": "E1",
+  "independence_unit": "month",
+  "input_counts": {
+    "DBC": 5004,
+    "GLD": 5004,
+    "IEF": 5004,
+    "SPY": 5004
+  },
+  "input_coverage": {
+    "DBC": [
+      "2007-01-03",
+      "2026-11-20"
+    ],
+    "GLD": [
+      "2007-01-03",
+      "2026-11-20"
+    ],
+    "IEF": [
+      "2007-01-03",
+      "2026-11-20"
+    ],
+    "SPY": [
+      "2007-01-03",
+      "2026-11-20"
+    ]
+  },
+  "last_exit": "2026-11-02",
+  "latest_completed_holdings": {
+    "arms": {
+      "E1": {
+        "cash_weight": 0.25,
+        "holdings": [
+          "SPY",
+          "GLD",
+          "DBC"
+        ],
+        "net_bps": -201.5111813402759,
+        "turnover": 0.26383302935492986
+      },
+      "equal_weight": {
+        "cash_weight": 0.0,
+        "holdings": [
+          "SPY",
+          "IEF",
+          "GLD",
+          "DBC"
+        ],
+        "net_bps": -128.85600782380658,
+        "turnover": 0.023531656687027114
+      }
+    },
+    "date": "2026-10-01",
+    "exit_at": "2026-11-02"
+  },
+  "phase": "historical_screen",
+  "preregistration_commit": "65a5f69ce46c537e11de0d8270fa6c644dccb5d0",
+  "primary": {
+    "block_bootstrap_ci_bps": [
+      -31.97881382171382,
+      10.8262426172036
+    ],
+    "candidate_days": 225,
+    "control_days": 225,
+    "mean_bps": -10.496561010734322,
+    "n": 225,
+    "se_bps": 10.969080923154376,
+    "t": -0.9569225611762401
+  },
+  "reason": "Monthly screening gates failed",
+  "scenarios": {
+    "10": {
+      "max_drawdown_pct": {
+        "E1": 18.04180429059152,
+        "equal_weight": 27.993439247827467
+      },
+      "mean_net_bps": {
+        "E1": 46.27981559566841,
+        "equal_weight": 56.77637660640273
+      },
+      "mean_turnover": {
+        "E1": 0.11745533809846333,
+        "equal_weight": 0.03336369043949086
+      },
+      "months": 225
+    },
+    "20": {
+      "max_drawdown_pct": {
+        "E1": 18.05461905457948,
+        "equal_weight": 28.031904213564363
+      },
+      "mean_net_bps": {
+        "E1": 45.09715679987343,
+        "equal_weight": 56.43883027189801
+      },
+      "mean_turnover": {
+        "E1": 0.11745533809846333,
+        "equal_weight": 0.03336369043949086
+      },
+      "months": 225
+    },
+    "5": {
+      "max_drawdown_pct": {
+        "E1": 18.035396352092814,
+        "equal_weight": 27.97420011920272
+      },
+      "mean_net_bps": {
+        "E1": 46.871144993565736,
+        "equal_weight": 56.94514977365499
+      },
+      "mean_turnover": {
+        "E1": 0.11745533809846333,
+        "equal_weight": 0.03336369043949086
+      },
+      "months": 225
+    }
+  },
+  "stats": {
+    "all": {
+      "block_bootstrap_ci_bps": [
+        -31.97881382171382,
+        10.8262426172036
+      ],
+      "candidate_days": 225,
+      "control_days": 225,
+      "mean_bps": -10.496561010734322,
+      "n": 225,
+      "se_bps": 10.969080923154376,
+      "t": -0.9569225611762401
+    },
+    "development": {
+      "block_bootstrap_ci_bps": [
+        -37.83378711372494,
+        21.15268090121775
+      ],
+      "candidate_days": 157,
+      "control_days": 157,
+      "mean_bps": -8.961810058149707,
+      "n": 157,
+      "se_bps": 14.928247896199585,
+      "t": -0.6003256457464907
+    },
+    "first_half": {
+      "block_bootstrap_ci_bps": [
+        -38.18595929837919,
+        37.908182422813816
+      ],
+      "candidate_days": 112,
+      "control_days": 112,
+      "mean_bps": 1.8637404968581766,
+      "n": 112,
+      "se_bps": 19.039811988170115,
+      "t": 0.09788649688432652
+    },
+    "holdout": {
+      "block_bootstrap_ci_bps": [
+        -39.15884548091263,
+        10.379900706896334
+      ],
+      "candidate_days": 68,
+      "control_days": 68,
+      "mean_bps": -14.040030121848801,
+      "n": 68,
+      "se_bps": 11.576825556915542,
+      "t": -1.212770292929035
+    },
+    "second_half": {
+      "block_bootstrap_ci_bps": [
+        -44.72488338692059,
+        -1.4664218557679032
+      ],
+      "candidate_days": 113,
+      "control_days": 113,
+      "mean_bps": -22.747479319144585,
+      "n": 113,
+      "se_bps": 10.586258853888605,
+      "t": -2.148774145154107
+    }
+  },
+  "status": "killed",
+  "unresolved": []
+}

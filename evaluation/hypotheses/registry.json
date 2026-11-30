@@ -32,13 +32,29 @@
     "B3": {
       "name": "Early-month SPY window",
       "preregistration": "evaluation/hypotheses/B3/preregistration.md",
-      "status": "registered",
+      "reason": "Monthly screening gates failed",
+      "report_path": "evaluation/hypotheses/B3/attempts/01/report.json",
+      "status": "killed",
       "transitions": [
         {
           "at": "2026-11-30T12:03:07.127070+00:00",
           "commit": "9aa6f2d9ef47a0d22ae72d5eaab2d80343bc8184",
           "path": "evaluation/hypotheses/B3/preregistration.md",
           "status": "registered"
+        },
+        {
+          "at": "2026-11-30T12:04:02.861485+00:00",
+          "commit": "59d0897465b79f3a633293f07dd6c9b57166386a",
+          "path": "evaluation/hypotheses/B3/attempts/01/report.json",
+          "reason": null,
+          "status": "screening"
+        },
+        {
+          "at": "2026-11-30T12:04:02.863428+00:00",
+          "commit": "59d0897465b79f3a633293f07dd6c9b57166386a",
+          "path": "evaluation/hypotheses/B3/attempts/01/report.json",
+          "reason": "Monthly screening gates failed",
+          "status": "killed"
         }
       ]
     },

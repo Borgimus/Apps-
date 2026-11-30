@@ -8,7 +8,7 @@ from app.research.equity_observer import ET
 from app.research.replay.engine import HypothesisSignal, LookAheadError, outcome, run
 from app.research.replay.portfolio import SizedSessions, policy_session, scenarios
 from app.research.replay.sources import HistoricalSource, index_current
-from app.research.replay.stats import comparison, split_statistics
+from app.research.replay.stats import block_bootstrap, comparison, split_statistics
 
 
 def ts(day, hour, minute):
@@ -61,6 +61,19 @@ def test_synthetic_bars_detect_a_planted_5_bps_edge():
     assert statistic["t"] > 3
     assert statistic["mean_bps"] == pytest.approx(5.0, abs=0.4)
     assert split_statistics(candidate, control, candidate, paired=True)["holdout"]["candidate_days"] == 39
+
+
+@pytest.mark.parametrize("length,block,draws,seed", [(19, 6, 77, 17), (29, 100, 189, 0), (41, 1, 65, 8),
+                                                   (26, 6, 7, 0)])
+def test_batched_bootstrap_matches_the_seeded_full_array(length, block, draws, seed):
+    values = np.random.default_rng(17).normal(size=length)
+    effective_block = min(length, block)
+    rng = np.random.default_rng(seed)
+    starts = rng.integers(0, length, (draws, (length + effective_block - 1) // effective_block))
+    indices = (starts[..., None] + np.arange(effective_block)) % length
+    means = values[indices.reshape(draws, -1)[:, :length]].mean(axis=1)
+    expected = np.quantile(means, [0.025, 0.975]).tolist()
+    assert block_bootstrap(values, block=block, draws=draws, seed=seed) == expected
 
 
 def test_reusing_frozen_policy_preserves_day_gate_and_missing_bar():

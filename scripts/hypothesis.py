@@ -196,6 +196,9 @@ def main():
     audit.add_argument("id", choices=["S1", "S3"])
     audit.add_argument("--feed", required=True, choices=["iex", "sip"])
     audit.add_argument("--output", required=True, type=Path)
+    sensitivity = sub.add_parser("s1-best-case", help="Check S1 sensitivity to observed-extreme missing returns")
+    sensitivity.add_argument("--baseline", required=True, type=Path)
+    sensitivity.add_argument("--output", required=True, type=Path)
     f = sub.add_parser("report")
     f.add_argument("id")
     for name in ("archive-replay", "forward"):
@@ -229,6 +232,26 @@ def main():
         report.update(feed=args.feed, code_commit=sha(ROOT))
         json_write(args.output, report)
         print(json.dumps({k: v for k, v in report.items() if k != "gaps"}, sort_keys=True))
+    elif args.command == "s1-best-case":
+        from app.research.replay.best_case import best_case
+
+        if args.output.resolve() == args.baseline.resolve():
+            parser.error("Use a separate output path for the S1 sensitivity report")
+        baseline = json.loads(args.baseline.read_text(encoding="utf-8"))
+        scratch_dir = args.output.parent
+        scratch_dir.mkdir(parents=True, exist_ok=True)
+        rule = rule_for(ROOT, "S1")
+        with AlpacaHistory(None, None, args.cache) as source:
+            report = best_case(intraday_source(source, rule, "sip", scratch_dir=scratch_dir),
+                               rule, baseline, progress=progress)
+        report.update(code_commit=sha(ROOT), broker_entries_enabled=False)
+        json_write(args.output, report)
+        best = report["best_case"]
+        summary = {"id": report["id"], "phase": report["phase"], "baseline_match": report["baseline_match"],
+                   "original_primary": report["original"]["primary"], "best_case_primary": best["primary"],
+                   "would_clear_historical_gates": best["status"] == "passed_phase1", "checks": best["checks"],
+                   "primary_fills_and_costs": report["horizons"]["30m"]}
+        print(json.dumps(summary, sort_keys=True))
     elif args.command == "report":
         from app.hypotheses.registry import record_id
         print((ROOT / REGISTRY.parent / record_id(args.id) / "report.md").read_text(), end="")

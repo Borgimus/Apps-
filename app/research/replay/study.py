@@ -126,6 +126,35 @@ def daily(rows, cost, exit_id="30m"):
     return {day: mean(values) for day, values in gross.items()}
 
 
+def evaluate_primary(rule, candidate, control, markets, spy_days):
+    own, benchmark = daily(candidate, 10), daily(control, 10)
+    missing = sum(r["outcomes"]["30m"] is None for r in candidate + control)
+    # A paired study can compare only dates with prices for both arms.
+    if rule.paired:
+        included = set(own) & set(benchmark)
+        own = {d: v for d, v in own.items() if d in included}
+        benchmark = {d: v for d, v in benchmark.items() if d in included}
+    stats = split_statistics(own, benchmark, markets, paired=rule.paired)
+    yearly, concentration = yearly_concentration(own, benchmark, paired=rule.paired)
+    stress = daily(candidate, 20)
+    checks = {"history_at_least_five_years": len(spy_days) >= 2 and (spy_days[-1] - spy_days[0]).days >= 5 * 365,
+              "100_independent_candidate_days": len(own) >= 100,
+              "primary_t_at_least_three": (stats["all"]["t"] or 0) >= 3,
+              "positive_net_10_bps": bool(own) and mean(own.values()) > 0,
+              "nonnegative_net_20_bps": bool(stress) and mean(stress.values()) >= 0,
+              "positive_temporal_splits": all((stats[k]["mean_bps"] or 0) > 0
+                                              for k in ("first_half", "second_half", "holdout")),
+              "year_contribution_at_most_40_percent": concentration is not None and concentration <= .4,
+              "primary_outcomes_resolved": missing == 0}
+    return {"status": "blocked" if not checks["history_at_least_five_years"] or missing
+            else "passed_phase1" if all(checks.values()) else "killed",
+            "reason": "Historical coverage incomplete or selected primary prices missing"
+                      if not checks["history_at_least_five_years"] or missing else
+                      "Historical screen passed" if all(checks.values()) else "Historical screening gates failed",
+            "checks": checks, "primary": stats["all"], "stats": stats, "annual_incremental_bps": yearly,
+            "annual_max_contribution": concentration, "unresolved": missing}
+
+
 def compact(portfolios):
     return {cost: {k: v for k, v in item.items() if k not in {"days", "trades"}}
             for cost, item in portfolios.items()}
@@ -198,27 +227,7 @@ def _study(root, source, rule, spool, *, archive, progress):
             loaded, primary = spool.get(day)
             yield policy_session(loaded, primary if with_candidates else (), shared=shared)
     portfolio_count = len(portfolio_days)
-    candidate, control = arms[rule.id], arms[rule.control]
-    own, benchmark = daily(candidate, 10), daily(control, 10)
-    missing = sum(r["outcomes"]["30m"] is None for r in candidate + control)
-    # An unresolved pair makes this a blocked diagnostic. Avoid using the
-    # other arm's price to manufacture a matched observation.
-    if rule.paired:
-        included = set(own) & set(benchmark)
-        own = {d: v for d, v in own.items() if d in included}
-        benchmark = {d: v for d, v in benchmark.items() if d in included}
-    stats = split_statistics(own, benchmark, markets, paired=rule.paired)
-    yearly, concentration = yearly_concentration(own, benchmark, paired=rule.paired)
-    stress = daily(candidate, 20)
-    checks = {"history_at_least_five_years": len(spy_days) >= 2 and (spy_days[-1] - spy_days[0]).days >= 5 * 365,
-              "100_independent_candidate_days": len(own) >= 100,
-              "primary_t_at_least_three": (stats["all"]["t"] or 0) >= 3,
-              "positive_net_10_bps": bool(own) and mean(own.values()) > 0,
-              "nonnegative_net_20_bps": bool(stress) and mean(stress.values()) >= 0,
-              "positive_temporal_splits": all((stats[k]["mean_bps"] or 0) > 0
-                                              for k in ("first_half", "second_half", "holdout")),
-              "year_contribution_at_most_40_percent": concentration is not None and concentration <= .4,
-              "primary_outcomes_resolved": missing == 0}
+    primary_result = evaluate_primary(rule, arms[rule.id], arms[rule.control], markets, spy_days)
     forecast = {}
     for name, rows in arms.items():
         forecast[name] = {"signals": len(rows),
@@ -227,13 +236,7 @@ def _study(root, source, rule, spool, *, archive, progress):
                                                   if r["outcomes"]["30m"] is not None), default=None),
                           "horizons": {e: {str(c): mean(vals) if (vals := daily(rows, c, e).values()) else None
                                              for c in COSTS} for e in EXITS}}
-    return {"id": rule.id, "status": "blocked" if not checks["history_at_least_five_years"] or missing
-            else "passed_phase1" if all(checks.values()) else "killed",
-            "reason": "Historical coverage incomplete or selected primary prices missing"
-                      if not checks["history_at_least_five_years"] or missing else
-                      "Historical screen passed" if all(checks.values()) else "Historical screening gates failed",
-            "checks": checks, "primary": stats["all"], "stats": stats, "annual_incremental_bps": yearly,
-            "annual_max_contribution": concentration, "unresolved": missing,
+    return {"id": rule.id, **primary_result,
             "market_days": len(markets), "first_session": str(markets[0]) if markets else None,
             "last_session": str(markets[-1]) if markets else None,
             "signal_days": len({s.day for s in signals}), "signals": len(signals),

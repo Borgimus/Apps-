@@ -45,9 +45,10 @@ def history(cache):
                          os.getenv("ALPACA_SECRET_KEY") or config.get("ALPACA_SECRET_KEY"), cache)
 
 
-def intraday_source(history, rule, feed):
+def intraday_source(history, rule, feed, *, scratch_dir=None):
     symbols = list(dict.fromkeys(("SPY", *rule.symbols)))
-    panels = history.morning_panels(symbols, date(2016, 1, 1), date(2026, 11, 21), feed=feed)
+    panels = history.morning_panels(symbols, date(2016, 1, 1), date(2026, 11, 21),
+                                   feed=feed, scratch_dir=scratch_dir)
     return HistoricalSource(panels)
 
 
@@ -181,8 +182,11 @@ def main():
         from app.research.replay.study import coverage_audit
 
         rule = rule_for(ROOT, args.id)
+        scratch_dir = args.output.parent
+        scratch_dir.mkdir(parents=True, exist_ok=True)
         with AlpacaHistory(None, None, args.cache) as source:
-            report = coverage_audit(intraday_source(source, rule, args.feed), rule, progress=progress)
+            report = coverage_audit(intraday_source(source, rule, args.feed, scratch_dir=scratch_dir),
+                                    rule, progress=progress)
         report.update(feed=args.feed, code_commit=sha(ROOT))
         json_write(args.output, report)
         print(json.dumps({k: v for k, v in report.items() if k != "gaps"}, sort_keys=True))

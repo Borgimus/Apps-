@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-08",
+  "snapshot_code_commit": "81f4e69f2d9d52ab23678c263870c081f711ee7e",
+  "files_sha256": {
+    "equity_research/2026-12-08.events.jsonl": "22b1dcc0d15781aa7df7134dca611f174bea4e1cba91fa725fa1b2bf878ec021",
+    "equity_research/2026-12-08.json": "15c122585fa4486d9d7f5849e594c6041265f8cdd44d9707a30c13839ad5f2fb",
+    "equity_research/2026-12-08.md": "8a3fdad713b78a5c52f0e2cd5313da98d7e19b9ef3fef64d90d0f11c10721878",
+    "equity_research/review.json": "111dfc05b356dfebd50dccdb48d797a98ae7b8bd2c396ebb4701e357366c84fe",
+    "equity_research/review.md": "aec859ea3e70736199df3d10831da34242d9065d4a936809cb83a5c857c2c573",
+    "ledgers/ledger.json": "c4eb48b6e8c67d55a552af69cb37c0d6e9234091642d1092d562d6df54f58b71",
+    "ledgers/ledger.options_tradier.guardrails_v3_tradier_options_2026_09_08.paper_scaled_250_cap_10.guardrails_v3_shadow_validation.json": "1bdaf96b15995df99b29a1a3f44184ed53f84cff24474d9a0f06e90c3d4e9fc9",
+    "ledgers/ledger.paper_scaled_250_cap_10.guardrails_v2.json": "8c0858d63d8a2957fbf77fe0cffc1a718af386238aa0a8b663d775eddee8c5f5",
+    "ledgers/ledger.paper_scaled_250_cap_10.guardrails_v3_shadow_validation.json": "7430d7d98b8aad50f94d89b401067740b0b619a89ca7287e2970cc3383096f5c",
+    "ledgers/ledger.paper_scaled_250_cap_10.json": "73044a59888002032d4cb2825dfbb2296b0fd676463c6a09d1aa47fce05cb60c",
+    "market_data_comparisons.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "shadow_book.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "missing_files": [
+    "reports/2026-12-08.json",
+    "reports/2026-12-08.md",
+    "logs/preflight_2026-12-08.log",
+    "logs/automation_2026-12-08.log",
+    "logs/session_2026-12-08.log",
+    "logs/session_2026-12-08.json",
+    "logs/session_2026-12-08.exitcode",
+    "logs/shadow_report_2026-12-08.txt",
+    "logs/AUTOMATION_FAILURE_2026-12-08.txt",
+    "logs/watchdog_2026-12-08.log"
+  ],
+  "note": "Snapshot commit is not proof of session execution. See report/session context."
+}

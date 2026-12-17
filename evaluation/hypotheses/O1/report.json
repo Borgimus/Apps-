@@ -1,0 +1,97 @@
+{
+  "as_of_session": "2026-12-16",
+  "full_valid_sessions": 33,
+  "eligible_signals_full_sessions": 1582,
+  "development_screen": {
+    "passed": false,
+    "checks": {
+      "enough_full_sessions": true,
+      "enough_closed_proxies": true,
+      "all_selected_outcomes_resolved": true,
+      "primary_net_positive": false,
+      "stress_net_nonnegative": false,
+      "positive_days": false,
+      "positive_without_best_day": false
+    }
+  },
+  "holdout_screen": {
+    "passed": false,
+    "checks": {
+      "enough_full_sessions": true,
+      "enough_closed_proxies": true,
+      "all_selected_outcomes_resolved": true,
+      "primary_net_positive": false,
+      "stress_net_nonnegative": false,
+      "positive_days": false,
+      "positive_without_best_day": false
+    }
+  },
+  "candidate_for_manual_paper_review": false,
+  "broker_entries_enabled": false,
+  "id": "O1",
+  "status": "killed",
+  "reason": "Development and holdout failed. Continue unchanged as a benchmark only.",
+  "source": "https://github.com/Borgimus/Apps-/blob/252ebf1bac01d6d79eda4d92ae817a0e9a438bcf/sessions/2026-12-16/7a7f37b7f5e18bbb/equity_research/review.json",
+  "scenarios": {
+    "development_portfolios": {
+      "5": {
+        "sessions": 20,
+        "closed": 57,
+        "net_dollars": -49.532348,
+        "positive_days": 8
+      },
+      "10": {
+        "sessions": 20,
+        "closed": 57,
+        "net_dollars": -73.239695,
+        "positive_days": 8
+      },
+      "20": {
+        "sessions": 20,
+        "closed": 57,
+        "net_dollars": -120.65439,
+        "positive_days": 5
+      }
+    },
+    "holdout_portfolios": {
+      "5": {
+        "sessions": 10,
+        "closed": 28,
+        "net_dollars": 4.127528,
+        "positive_days": 3
+      },
+      "10": {
+        "sessions": 10,
+        "closed": 28,
+        "net_dollars": -7.704945,
+        "positive_days": 3
+      },
+      "20": {
+        "sessions": 10,
+        "closed": 28,
+        "net_dollars": -31.36989,
+        "positive_days": 3
+      }
+    },
+    "portfolio_scenarios": {
+      "5": {
+        "sessions": 33,
+        "closed": 93,
+        "net_dollars": -68.791753,
+        "positive_days": 13
+      },
+      "10": {
+        "sessions": 33,
+        "closed": 93,
+        "net_dollars": -108.028505,
+        "positive_days": 12
+      },
+      "20": {
+        "sessions": 33,
+        "closed": 93,
+        "net_dollars": -186.50201,
+        "positive_days": 9
+      }
+    }
+  }
+}

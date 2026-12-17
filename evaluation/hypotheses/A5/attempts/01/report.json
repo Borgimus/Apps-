@@ -1,0 +1,44 @@
+{
+  "broker_entries_enabled": false,
+  "checks": {
+    "100_independent_candidate_days": true,
+    "history_at_least_five_years": true,
+    "nonnegative_net_20_bps": false,
+    "positive_net_10_bps": false,
+    "positive_temporal_splits": false,
+    "primary_outcomes_resolved": true,
+    "primary_t_at_least_three": false,
+    "year_contribution_at_most_40_percent": false
+  },
+  "code_commit": "dab4e611f5c6fec4eb01c8275d48139a0739188d",
+  "evidence": {
+    "full_report_on_vps": "/root/trader-a5.17dKlk/evaluation/hypotheses/A5/report.json",
+    "memory_peak_reported": "225.9M",
+    "registry_timestamp_basis": "Result import time",
+    "result_time": "08:07:24",
+    "run_date": "2026-11-30",
+    "service_start": "07:59:46",
+    "service_stop": "08:07:26",
+    "source": "VPS systemd journal summary",
+    "unit": "trader-a5-screen.service"
+  },
+  "feed": "sip",
+  "id": "A5",
+  "phase": "historical_screen",
+  "preregistration_commit": "26ab3fc305ea7d059f8acb1ff8e9ab565072cd15",
+  "primary": {
+    "block_bootstrap_ci_bps": [
+      -3.122208597026552,
+      1.7151387616239022
+    ],
+    "candidate_days": 248,
+    "control_days": 248,
+    "mean_bps": -0.7647826787843391,
+    "n": 248,
+    "se_bps": 1.2402115201443824,
+    "t": -0.6166550353405079
+  },
+  "reason": "Historical screening gates failed",
+  "status": "killed",
+  "unresolved": 0
+}

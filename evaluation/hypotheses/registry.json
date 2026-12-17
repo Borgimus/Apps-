@@ -1,0 +1,443 @@
+{
+  "hypotheses": {
+    "A3": {
+      "name": "Opening-gap continuation",
+      "preregistration": "evaluation/hypotheses/A3/preregistration.md",
+      "reason": "Historical screening gates failed",
+      "report_path": "evaluation/hypotheses/A3/attempts/01/report.json",
+      "status": "killed",
+      "transitions": [
+        {
+          "at": "2026-11-30T11:36:54.254528+00:00",
+          "commit": "7a25efc1acd894454483b9788e735f1a8c51fb74",
+          "path": "evaluation/hypotheses/A3/preregistration.md",
+          "status": "registered"
+        },
+        {
+          "at": "2026-11-30T11:53:48.281+00:00",
+          "commit": "7b7b81e165864e55e7e5a244f9423d42a3bd0c6b",
+          "path": "evaluation/hypotheses/A3/attempts/01/report.json",
+          "reason": null,
+          "status": "screening"
+        },
+        {
+          "at": "2026-11-30T11:53:48.281+00:00",
+          "commit": "7b7b81e165864e55e7e5a244f9423d42a3bd0c6b",
+          "path": "evaluation/hypotheses/A3/attempts/01/report.json",
+          "reason": "Historical screening gates failed",
+          "status": "killed"
+        }
+      ]
+    },
+    "A4": {
+      "name": "Recurring time-of-day demand",
+      "preregistration": "evaluation/hypotheses/A4/preregistration.md",
+      "status": "registered",
+      "transitions": [
+        {
+          "at": "2026-12-17T00:42:37.521725+00:00",
+          "commit": "02c72dfd4a0cf032af1128e8e39307942758eb89",
+          "path": "evaluation/hypotheses/A4/preregistration.md",
+          "status": "registered"
+        }
+      ]
+    },
+    "A5": {
+      "name": "QQQ catch-up relative to SPY",
+      "preregistration": "evaluation/hypotheses/A5/preregistration.md",
+      "reason": "Historical screening gates failed",
+      "report_path": "evaluation/hypotheses/A5/attempts/01/report.json",
+      "status": "killed",
+      "transitions": [
+        {
+          "at": "2026-11-30T12:08:37.007118+00:00",
+          "commit": "26ab3fc305ea7d059f8acb1ff8e9ab565072cd15",
+          "path": "evaluation/hypotheses/A5/preregistration.md",
+          "status": "registered"
+        },
+        {
+          "at": "2026-11-30T13:43:03.021+00:00",
+          "commit": "dab4e611f5c6fec4eb01c8275d48139a0739188d",
+          "path": "evaluation/hypotheses/A5/attempts/01/report.json",
+          "reason": null,
+          "status": "screening"
+        },
+        {
+          "at": "2026-11-30T13:43:03.021+00:00",
+          "commit": "dab4e611f5c6fec4eb01c8275d48139a0739188d",
+          "path": "evaluation/hypotheses/A5/attempts/01/report.json",
+          "reason": "Historical screening gates failed",
+          "status": "killed"
+        }
+      ]
+    },
+    "A6": {
+      "name": "Cross-sector breadth",
+      "preregistration": "evaluation/hypotheses/A6/preregistration.md",
+      "status": "registered",
+      "transitions": [
+        {
+          "at": "2026-12-17T00:42:37.521738+00:00",
+          "commit": "02c72dfd4a0cf032af1128e8e39307942758eb89",
+          "path": "evaluation/hypotheses/A6/preregistration.md",
+          "status": "registered"
+        }
+      ]
+    },
+    "B1": {
+      "name": "SPY overnight drift",
+      "preregistration": "evaluation/hypotheses/B1/preregistration.md",
+      "reason": "Daily screening gates failed",
+      "report_path": "evaluation/hypotheses/B1/attempts/01/report.json",
+      "status": "killed",
+      "transitions": [
+        {
+          "at": "2026-11-30T13:46:29.694520+00:00",
+          "commit": "f40addf3c1dc4fbda4530bb2fdf02985b6d120d6",
+          "path": "evaluation/hypotheses/B1/preregistration.md",
+          "status": "registered"
+        },
+        {
+          "at": "2026-11-30T13:47:27.670198+00:00",
+          "commit": "ce5f1d8407c4d891bc1f207bbd1c7b0ab60de284",
+          "path": "evaluation/hypotheses/B1/attempts/01/report.json",
+          "reason": null,
+          "status": "screening"
+        },
+        {
+          "at": "2026-11-30T13:47:27.671994+00:00",
+          "commit": "ce5f1d8407c4d891bc1f207bbd1c7b0ab60de284",
+          "path": "evaluation/hypotheses/B1/attempts/01/report.json",
+          "reason": "Daily screening gates failed",
+          "status": "killed"
+        }
+      ]
+    },
+    "B2": {
+      "name": "Overnight ahead of scheduled FOMC decisions",
+      "preregistration": "evaluation/hypotheses/B2/preregistration.md",
+      "reason": "Event screening gates failed",
+      "report_path": "evaluation/hypotheses/B2/attempts/01/report.json",
+      "status": "killed",
+      "transitions": [
+        {
+          "at": "2026-11-30T14:07:44.390760+00:00",
+          "commit": "98eaddf3b414daf0d821b96bc68bfde8dd265d6f",
+          "path": "evaluation/hypotheses/B2/preregistration.md",
+          "status": "registered"
+        },
+        {
+          "at": "2026-11-30T14:08:46.601151+00:00",
+          "commit": "cdf45ab64326675886ed9fc59e14e9cacc16d70b",
+          "path": "evaluation/hypotheses/B2/attempts/01/report.json",
+          "reason": null,
+          "status": "screening"
+        },
+        {
+          "at": "2026-11-30T14:08:46.602781+00:00",
+          "commit": "cdf45ab64326675886ed9fc59e14e9cacc16d70b",
+          "path": "evaluation/hypotheses/B2/attempts/01/report.json",
+          "reason": "Event screening gates failed",
+          "status": "killed"
+        }
+      ]
+    },
+    "B3": {
+      "name": "Early-month SPY window",
+      "preregistration": "evaluation/hypotheses/B3/preregistration.md",
+      "reason": "Monthly screening gates failed",
+      "report_path": "evaluation/hypotheses/B3/attempts/01/report.json",
+      "status": "killed",
+      "transitions": [
+        {
+          "at": "2026-11-30T12:03:07.127070+00:00",
+          "commit": "9aa6f2d9ef47a0d22ae72d5eaab2d80343bc8184",
+          "path": "evaluation/hypotheses/B3/preregistration.md",
+          "status": "registered"
+        },
+        {
+          "at": "2026-11-30T12:04:02.861485+00:00",
+          "commit": "59d0897465b79f3a633293f07dd6c9b57166386a",
+          "path": "evaluation/hypotheses/B3/attempts/01/report.json",
+          "reason": null,
+          "status": "screening"
+        },
+        {
+          "at": "2026-11-30T12:04:02.863428+00:00",
+          "commit": "59d0897465b79f3a633293f07dd6c9b57166386a",
+          "path": "evaluation/hypotheses/B3/attempts/01/report.json",
+          "reason": "Monthly screening gates failed",
+          "status": "killed"
+        }
+      ]
+    },
+    "E1": {
+      "name": "Multi-asset trend",
+      "preregistration": "evaluation/hypotheses/E1/preregistration.md",
+      "reason": "Monthly screening gates failed",
+      "report_path": "evaluation/hypotheses/E1/attempts/01/report.json",
+      "status": "killed",
+      "transitions": [
+        {
+          "at": "2026-11-30T11:57:51.944074+00:00",
+          "commit": "65a5f69ce46c537e11de0d8270fa6c644dccb5d0",
+          "path": "evaluation/hypotheses/E1/preregistration.md",
+          "status": "registered"
+        },
+        {
+          "at": "2026-11-30T11:59:07.420227+00:00",
+          "commit": "5256ec5b64cd6ea1368965e2894f33347c8217d2",
+          "path": "evaluation/hypotheses/E1/attempts/01/report.json",
+          "reason": null,
+          "status": "screening"
+        },
+        {
+          "at": "2026-11-30T11:59:07.421950+00:00",
+          "commit": "5256ec5b64cd6ea1368965e2894f33347c8217d2",
+          "path": "evaluation/hypotheses/E1/attempts/01/report.json",
+          "reason": "Monthly screening gates failed",
+          "status": "killed"
+        }
+      ]
+    },
+    "O1": {
+      "evidence": "evaluation/free_equity_research_2026_10_24.md",
+      "name": "Frozen IEX observer",
+      "reason": "Development and holdout failed. Continue unchanged as a benchmark only.",
+      "report_path": "evaluation/hypotheses/O1/report.json",
+      "status": "killed",
+      "transitions": [
+        {
+          "at": "2026-12-17T00:42:37.508712+00:00",
+          "commit": "252ebf1bac01d6d79eda4d92ae817a0e9a438bcf",
+          "path": "evaluation/hypotheses/O1/report.json",
+          "reason": "Development and holdout failed. Continue unchanged as a benchmark only.",
+          "status": "killed"
+        }
+      ]
+    },
+    "P1": {
+      "evidence": "evaluation/one_contract_cohort_freeze.md",
+      "name": "ORB options and underlying",
+      "reason": "Original cohort review and direction-adjusted evidence",
+      "status": "killed",
+      "transitions": []
+    },
+    "P2": {
+      "evidence": "evaluation/one_contract_cohort_freeze.md",
+      "name": "VWAP reclaim/rejection options",
+      "reason": "Shared historical options cohorts; no separate attribution of their pooled loss",
+      "status": "killed",
+      "transitions": []
+    },
+    "P3": {
+      "evidence": "HANDOFF.md",
+      "name": "RSI trend",
+      "reason": "Never validated",
+      "status": "diagnostic_only",
+      "transitions": []
+    },
+    "P4": {
+      "evidence": "claude/spy-dow-divergence-strategy-fs4sef:leadlag/FINDINGS.md",
+      "name": "ES lead versus SPY",
+      "reason": "Lead consumed inside about 100 ms; execution tests lost",
+      "status": "killed",
+      "transitions": []
+    },
+    "P5": {
+      "evidence": "claude/spy-dow-divergence-strategy-fs4sef:ureversal/FINDINGS.md",
+      "name": "DIA leads SPY U-reversal",
+      "reason": "Consolidated trades contradicted the direction of the lead",
+      "status": "killed",
+      "transitions": []
+    },
+    "R1": {
+      "name": "Monthly sector ETF rotation",
+      "preregistration": "evaluation/hypotheses/R1/preregistration.md",
+      "reason": "Monthly screening gates failed",
+      "report_path": "evaluation/hypotheses/R1/attempts/01/report.json",
+      "status": "killed",
+      "transitions": [
+        {
+          "at": "2026-11-22T17:11:57+00:00",
+          "commit": "7ce9abe263ed543c766a0d06d6011291b74c03a5",
+          "path": "evaluation/hypotheses/R1/preregistration.md",
+          "status": "registered"
+        },
+        {
+          "at": "2026-11-22T17:13:47.268168+00:00",
+          "commit": "cb667500ce4181feff8141fb7150cfce1cb4e942",
+          "path": "evaluation/hypotheses/R1/attempts/01/report.json",
+          "reason": null,
+          "status": "screening"
+        },
+        {
+          "at": "2026-11-22T17:13:47.270422+00:00",
+          "commit": "cb667500ce4181feff8141fb7150cfce1cb4e942",
+          "path": "evaluation/hypotheses/R1/attempts/01/report.json",
+          "reason": "Monthly screening gates failed",
+          "status": "killed"
+        }
+      ]
+    },
+    "S1": {
+      "name": "Sector-relative reversal",
+      "preregistration": "evaluation/hypotheses/S1/preregistration.md",
+      "reason": "27 unresolved primary outcomes in SIP replay",
+      "report_path": "evaluation/hypotheses/S1/attempts/02/report.json",
+      "status": "blocked",
+      "transitions": [
+        {
+          "at": "2026-11-22T17:11:57+00:00",
+          "commit": "7ce9abe263ed543c766a0d06d6011291b74c03a5",
+          "path": "evaluation/hypotheses/S1/preregistration.md",
+          "status": "registered"
+        },
+        {
+          "at": "2026-11-22T17:12:57.349200+00:00",
+          "commit": "cb667500ce4181feff8141fb7150cfce1cb4e942",
+          "path": "evaluation/hypotheses/S1/attempts/01/report.json",
+          "reason": null,
+          "status": "screening"
+        },
+        {
+          "at": "2026-11-22T17:12:57.350947+00:00",
+          "commit": "cb667500ce4181feff8141fb7150cfce1cb4e942",
+          "path": "evaluation/hypotheses/S1/attempts/01/report.json",
+          "reason": "Historical bars require an existing Alpaca key pair or a matching local cache",
+          "status": "blocked"
+        },
+        {
+          "at": "2026-12-17T00:42:37.511248+00:00",
+          "commit": "04f3027a30b1f5686ca70a5447e30d13f3d60ba2",
+          "path": "evaluation/hypotheses/S1/attempts/02/report.json",
+          "reason": null,
+          "status": "screening"
+        },
+        {
+          "at": "2026-12-17T00:42:37.512339+00:00",
+          "commit": "04f3027a30b1f5686ca70a5447e30d13f3d60ba2",
+          "path": "evaluation/hypotheses/S1/attempts/02/report.json",
+          "reason": "27 unresolved primary outcomes in SIP replay",
+          "status": "blocked"
+        }
+      ]
+    },
+    "S2": {
+      "name": "Failed opening-range breakdown",
+      "preregistration": "evaluation/hypotheses/S2/preregistration.md",
+      "reason": "Historical screening gates failed",
+      "report_path": "evaluation/hypotheses/S2/attempts/02/report.json",
+      "status": "killed",
+      "transitions": [
+        {
+          "at": "2026-11-22T17:11:57+00:00",
+          "commit": "7ce9abe263ed543c766a0d06d6011291b74c03a5",
+          "path": "evaluation/hypotheses/S2/preregistration.md",
+          "status": "registered"
+        },
+        {
+          "at": "2026-11-22T17:12:55.100835+00:00",
+          "commit": "cb667500ce4181feff8141fb7150cfce1cb4e942",
+          "path": "evaluation/hypotheses/S2/attempts/01/report.json",
+          "reason": null,
+          "status": "screening"
+        },
+        {
+          "at": "2026-11-22T17:12:55.102410+00:00",
+          "commit": "cb667500ce4181feff8141fb7150cfce1cb4e942",
+          "path": "evaluation/hypotheses/S2/attempts/01/report.json",
+          "reason": "Historical bars require an existing Alpaca key pair or a matching local cache",
+          "status": "blocked"
+        },
+        {
+          "at": "2026-12-17T00:42:37.515360+00:00",
+          "commit": "04f3027a30b1f5686ca70a5447e30d13f3d60ba2",
+          "path": "evaluation/hypotheses/S2/attempts/02/report.json",
+          "reason": null,
+          "status": "screening"
+        },
+        {
+          "at": "2026-12-17T00:42:37.516287+00:00",
+          "commit": "04f3027a30b1f5686ca70a5447e30d13f3d60ba2",
+          "path": "evaluation/hypotheses/S2/attempts/02/report.json",
+          "reason": "Historical screening gates failed",
+          "status": "killed"
+        }
+      ]
+    },
+    "S3": {
+      "name": "Sector-confirmed relative strength",
+      "preregistration": "evaluation/hypotheses/S3/preregistration.md",
+      "reason": "98 unresolved primary outcomes in SIP replay",
+      "report_path": "evaluation/hypotheses/S3/attempts/02/report.json",
+      "status": "blocked",
+      "transitions": [
+        {
+          "at": "2026-11-22T17:11:57+00:00",
+          "commit": "7ce9abe263ed543c766a0d06d6011291b74c03a5",
+          "path": "evaluation/hypotheses/S3/preregistration.md",
+          "status": "registered"
+        },
+        {
+          "at": "2026-11-22T17:13:00.670914+00:00",
+          "commit": "cb667500ce4181feff8141fb7150cfce1cb4e942",
+          "path": "evaluation/hypotheses/S3/attempts/01/report.json",
+          "reason": null,
+          "status": "screening"
+        },
+        {
+          "at": "2026-11-22T17:13:00.673017+00:00",
+          "commit": "cb667500ce4181feff8141fb7150cfce1cb4e942",
+          "path": "evaluation/hypotheses/S3/attempts/01/report.json",
+          "reason": "Historical bars require an existing Alpaca key pair or a matching local cache",
+          "status": "blocked"
+        },
+        {
+          "at": "2026-12-17T00:42:37.518881+00:00",
+          "commit": "04f3027a30b1f5686ca70a5447e30d13f3d60ba2",
+          "path": "evaluation/hypotheses/S3/attempts/02/report.json",
+          "reason": null,
+          "status": "screening"
+        },
+        {
+          "at": "2026-12-17T00:42:37.520278+00:00",
+          "commit": "04f3027a30b1f5686ca70a5447e30d13f3d60ba2",
+          "path": "evaluation/hypotheses/S3/attempts/02/report.json",
+          "reason": "98 unresolved primary outcomes in SIP replay",
+          "status": "blocked"
+        }
+      ]
+    },
+    "V1": {
+      "name": "Implied versus realized volatility",
+      "preregistration": "evaluation/hypotheses/V1/preregistration.md",
+      "reason": "Free information screen passed; short-dated SPY stage requires owner-approved OPRA data",
+      "report_path": "evaluation/hypotheses/V1/attempts/01/report.json",
+      "status": "blocked",
+      "transitions": [
+        {
+          "at": "2026-11-22T17:11:57+00:00",
+          "commit": "7ce9abe263ed543c766a0d06d6011291b74c03a5",
+          "path": "evaluation/hypotheses/V1/preregistration.md",
+          "status": "registered"
+        },
+        {
+          "at": "2026-11-22T17:13:50.693066+00:00",
+          "commit": "cb667500ce4181feff8141fb7150cfce1cb4e942",
+          "path": "evaluation/hypotheses/V1/attempts/01/report.json",
+          "reason": null,
+          "status": "screening"
+        },
+        {
+          "at": "2026-11-22T17:13:50.698286+00:00",
+          "commit": "cb667500ce4181feff8141fb7150cfce1cb4e942",
+          "path": "evaluation/hypotheses/V1/attempts/01/report.json",
+          "reason": "Free information screen passed; short-dated SPY stage requires owner-approved OPRA data",
+          "status": "blocked"
+        }
+      ]
+    }
+  },
+  "schema": 1
+}

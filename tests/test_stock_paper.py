@@ -1,6 +1,6 @@
-from datetime import datetime, timedelta
 import json
 import subprocess
+from datetime import datetime, timedelta
 
 import httpx
 import pytest
@@ -10,21 +10,25 @@ from app.stock_paper.market import ET, Client, candidate, sweep
 from scripts import stock_board, stock_paper
 
 NOW = datetime(2026, 12, 16, 10, 1, 20, tzinfo=ET)
-ENV = dict(
-    BROKER="alpaca",
-    LIVE_TRADING_ENABLED="false",
-    ALPACA_API_KEY="PKFAKE",
-    ALPACA_SECRET_KEY="test",
-)
+ENV = {
+    "BROKER": "alpaca",
+    "LIVE_TRADING_ENABLED": "false",
+    "ALPACA_API_KEY": "PKFAKE",
+    "ALPACA_SECRET_KEY": "test",
+}
 PICK = [{"symbol": "WIDE"}]
 
 
 def snapshot(at):
-    return dict(
-        dailyBar=dict(t=at.replace(hour=0).isoformat(), o=100, v=10000),
-        minuteBar=dict(t=(at - timedelta(seconds=80)).isoformat(), o=100.5, c=101),
-        latestQuote=dict(t=at.isoformat(), bp=100.99, ap=101.001),
-    )
+    return {
+        "dailyBar": {"t": at.replace(hour=0).isoformat(), "o": 100, "v": 10000},
+        "minuteBar": {
+            "t": (at - timedelta(seconds=80)).isoformat(),
+            "o": 100.5,
+            "c": 101,
+        },
+        "latestQuote": {"t": at.isoformat(), "bp": 100.99, "ap": 101.001},
+    }
 
 
 @pytest.mark.parametrize(
@@ -80,12 +84,12 @@ def test_full_roster_and_pacing():
 @pytest.mark.parametrize(
     "field,change",
     [
-        ("dailyBar", dict(v=0)),
-        ("dailyBar", dict(o=110)),
-        ("minuteBar", dict(t=NOW.isoformat())),
-        ("latestQuote", dict(bp=83)),
-        ("latestQuote", dict(ap=float("nan"))),
-        ("latestQuote", dict(t=(NOW - timedelta(minutes=1)).isoformat())),
+        ("dailyBar", {"v": 0}),
+        ("dailyBar", {"o": 110}),
+        ("minuteBar", {"t": NOW.isoformat()}),
+        ("latestQuote", {"bp": 83}),
+        ("latestQuote", {"ap": float("nan")}),
+        ("latestQuote", {"t": (NOW - timedelta(minutes=1)).isoformat()}),
     ],
 )
 def test_unusable_data_is_excluded(field, change):
@@ -103,25 +107,25 @@ class Paper:
         self.armed = True
         self.cancelled = []
         self.pending = []
-        self.account = dict(
-            id="sim",
-            status="ACTIVE",
-            cash="2000",
-            buying_power="5000",
-            trading_blocked=False,
-            account_blocked=False,
-        )
+        self.account = {
+            "id": "sim",
+            "status": "ACTIVE",
+            "cash": "2000",
+            "buying_power": "5000",
+            "trading_blocked": False,
+            "account_blocked": False,
+        }
         self.response = "new"
 
     def get(self, path, **params):
         if path == "account":
             return self.account
         if path == "clock":
-            return dict(
-                is_open=self.open,
-                timestamp=self.at.isoformat(),
-                next_close=self.at.replace(hour=16).isoformat(),
-            )
+            return {
+                "is_open": self.open,
+                "timestamp": self.at.isoformat(),
+                "next_close": self.at.replace(hour=16).isoformat(),
+            }
         if path == "positions":
             return self.pos
         if path == "orders":
@@ -153,7 +157,7 @@ class Paper:
         x.update(filled_avg_price=price, filled_qty=str(qty), status=status)
         remaining = qty if x["side"] == "buy" else int(self.pos[0]["qty"]) - qty
         self.pos = (
-            [dict(symbol=x["symbol"], side="long", qty=str(remaining))]
+            [{"symbol": x["symbol"], "side": "long", "qty": str(remaining)}]
             if remaining
             else []
         )
@@ -208,7 +212,7 @@ def test_no_other_account_orders(tmp_path):
     with pytest.raises(ValueError):
         api.start(tmp_path).tick(PICK)
     api.pending = []
-    api.pos = [dict(symbol="WIDE", qty="5", side="long")]
+    api.pos = [{"symbol": "WIDE", "qty": "5", "side": "long"}]
     with pytest.raises(ValueError):
         api.start(tmp_path).tick(PICK)
     assert not api.orders
@@ -231,10 +235,11 @@ def test_risk_gates_and_clock(tmp_path):
 def test_rejected_cap(tmp_path):
     api = Paper()
     api.response = "rejected"
-    for s in ["A", "B", "C"]:
-        api.start(tmp_path).tick([dict(symbol=s)])
+    for i in range(30):
+        s = f"TEST{i}"
+        api.start(tmp_path).tick([{"symbol": s}])
     assert api.start(tmp_path).tick(PICK) == "daily limit"
-    assert len(api.orders) == 3
+    assert len(api.orders) == 30
 
 
 def test_stop_and_no_arm_default(tmp_path, monkeypatch):
@@ -257,7 +262,7 @@ def test_stop_and_no_arm_default(tmp_path, monkeypatch):
 
 def test_redaction_and_units(tmp_path):
     api = Paper()
-    api.start(tmp_path / "paper").tick(PICK)
+    api.start(tmp_path / "paper-w2").tick(PICK)
     view = stock_board.summary(tmp_path)
     assert view["orders"][0]["symbol"] == "WIDE" and "account" not in json.dumps(view)
     subprocess.run(
@@ -322,7 +327,7 @@ def test_force_exit_before_observer_finish(tmp_path):
     assert engine.tick() == "closing"
     api.fill(9)
     assert engine.tick() == "flat"
-    assert engine.book["position"]["qty"] == 0
+    assert engine.book["portfolio"]["positions"] == {}
 
 
 def test_close_only_confirmed_owned_qty(tmp_path):
@@ -335,3 +340,190 @@ def test_close_only_confirmed_owned_qty(tmp_path):
     with pytest.raises(ValueError, match="position mismatch"):
         engine.tick()
     assert len(api.orders) == 1
+
+
+class PortfolioPaper(Paper):
+    def __init__(self):
+        super().__init__()
+        self.account["cash"] = "25000"
+        self.account["buying_power"] = "25000"
+
+    def get(self, path, **params):
+        if path == "orders:by_client_order_id":
+            return next(
+                o
+                for o in self.orders
+                if o["client_order_id"] == params["client_order_id"]
+            )
+        if path == "orders" and params["status"] == "open":
+            return [
+                o for o in self.orders if o["status"] in ("new", "partially_filled")
+            ]
+        return super().get(path, **params)
+
+    def complete(self, i=-1, qty=None, price="101", status="filled"):
+        order = self.orders[i]
+        qty = int(order["qty"]) if qty is None else qty
+        delta = qty - int(order["filled_qty"])
+        order.update(status=status, filled_qty=str(qty), filled_avg_price=price)
+        positions = {p["symbol"]: int(p["qty"]) for p in self.pos}
+        sym = order["symbol"]
+        positions[sym] = positions.get(sym, 0) + (
+            delta if order["side"] == "buy" else -delta
+        )
+        self.pos = [
+            {
+                "symbol": s,
+                "qty": str(q),
+                "side": "long",
+                "current_price": price,
+                "unrealized_pl": "0",
+            }
+            for s, q in positions.items()
+            if q
+        ]
+
+
+POOL = [{"symbol": f"ST{i}"} for i in range(35)]
+
+
+def test_ten_concurrent_three_rounds_and_daily_cap(tmp_path):
+    api = PortfolioPaper()
+    root = tmp_path / "paper-w2"
+    for round_index in range(3):
+        for count in range(10):
+            engine = api.start(root)
+            assert engine.tick(POOL) == "entry submitted"
+            assert engine.book["portfolio"]["slots"] == count + 1
+            assert api.orders[-1]["symbol"] == f"ST{10 * round_index + count}"
+            api.complete()
+        engine = api.start(root)
+        assert engine.tick(POOL) == "holding"
+        assert len(api.pos) == 10 and len(engine.mark["marks"]) == 10
+        assert stock_board.summary(tmp_path)["portfolio"]["slots"] == 10
+        assert len(api.orders) == round_index * 20 + 10
+        api.at += timedelta(minutes=30)
+        assert engine.tick(POOL) == "closing"
+        assert len(api.orders) == (round_index + 1) * 20
+        assert api.start(root).tick(POOL) == "working sell"
+        for i in range(-10, 0):
+            api.complete(i)
+        assert not api.pos
+    assert api.start(root).tick(POOL) == "daily limit"
+    assert len(api.orders) == 60
+    assert len({o["client_order_id"] for o in api.orders}) == 60
+    assert len({o["symbol"] for o in api.orders}) == 30
+    api.at = NOW + timedelta(days=1)
+    assert api.start(root).tick(POOL) == "flat"  # archive before entering
+    assert api.start(root).tick(POOL) == "entry submitted"
+    assert api.orders[-1]["symbol"] == "ST0"
+    assert (root / "2026-12-16.json").is_file()
+
+
+def test_overlapping_exits_partial_fills_and_stop(tmp_path):
+    api = PortfolioPaper()
+    e = api.start(tmp_path)
+    e.tick(POOL)
+    api.complete()
+    api.at += timedelta(minutes=10)
+    e.tick(POOL)
+    api.complete()
+    assert e.tick([]) == "holding"
+    api.at += timedelta(minutes=20)
+    assert e.tick(POOL) == "closing"
+    assert api.orders[-1]["symbol"] == "ST0"
+    api.complete(qty=2, price="99", status="partially_filled")
+    api.armed = False
+    assert api.start(tmp_path).tick(POOL) == "closing"
+    assert api.orders[-1]["symbol"] == "ST1"
+    api.complete(-2, qty=2, price="99", status="canceled")
+    api.complete(-1, price="102")
+    assert api.start(tmp_path).tick(POOL) == "closing"
+    assert api.orders[-1]["symbol"] == "ST0" and api.orders[-1]["qty"] == "7"
+    api.complete(price="100")
+    e = api.start(tmp_path)
+    assert e.tick(POOL) == "flat"
+    assert e.book["portfolio"] == {
+        "positions": {},
+        "realized": "-2",
+        "slots": 0,
+        "attempts": 2,
+    }
+
+
+def test_loss_gate_keeps_position_managed(tmp_path):
+    api = PortfolioPaper()
+    e = api.start(tmp_path)
+    e.tick(POOL)
+    api.complete()
+    api.at += timedelta(minutes=5)
+    e.tick(POOL)
+    api.complete()
+    api.at += timedelta(minutes=25)
+    assert e.tick(POOL) == "closing"
+    api.complete(price="97")
+    assert e.tick(POOL) == "holding"
+    api.at += timedelta(minutes=5)
+    assert e.tick(POOL) == "closing"
+    api.complete()
+    assert e.tick(POOL) == "daily limit"
+    assert len(api.orders) == 4
+
+
+def test_working_buy_does_not_block_older_exit(tmp_path):
+    api = PortfolioPaper()
+    e = api.start(tmp_path)
+    e.tick(POOL)
+    api.complete()
+    api.at += timedelta(minutes=29, seconds=50)
+    assert e.tick(POOL) == "entry submitted"
+    api.at += timedelta(seconds=11)
+    assert e.tick(POOL) == "closing"
+    assert api.orders[-1]["symbol"] == "ST0"
+    assert e.book["portfolio"]["slots"] == 2
+    api.complete()
+    api.complete(-2, qty=1, status="partially_filled")
+    api.at += timedelta(seconds=35)
+    assert e.tick(POOL) == "working buy"
+    assert api.cancelled == ["1"]
+    assert e.book["portfolio"]["slots"] == 1
+
+
+def test_one_timed_out_exit_does_not_block_others(tmp_path):
+    api = PortfolioPaper()
+    for _ in range(3):
+        api.start(tmp_path).tick(POOL)
+        api.complete()
+    api.response = "timeout"
+    api.armed = False
+    with pytest.raises(httpx.ReadTimeout):
+        api.start(tmp_path).tick(POOL)
+    assert len(api.orders) == 6
+    assert api.start(tmp_path).tick(POOL) == "working sell"
+    assert len(api.orders) == 6
+
+
+def test_retry_upgrade_checks_for_orders_even_after_rollback(tmp_path, monkeypatch):
+    api = Paper()
+    api.assets = lambda: ["SPY"]
+    for name in ("STATE", "OLD", "ROOT"):
+        monkeypatch.setattr(stock_paper, name, tmp_path)
+    monkeypatch.setattr(stock_paper, "ARM", tmp_path / "marker")
+    monkeypatch.setattr(stock_paper, "LEGACY_ARM", tmp_path / "legacy")
+    monkeypatch.setattr(stock_paper, "now_et", lambda: NOW)
+    monkeypatch.setattr(stock_paper, "OLD", tmp_path / "original")
+    stock_paper.OLD.mkdir()
+    (stock_paper.OLD / "KILL_SWITCH").touch()
+    stock_paper.check(api, {"cohort": "W2"}, True)
+    stock_paper.ARM.write_text('{"cohort":"W1"}')
+    read = api.get
+
+    def history(path, **params):
+        if path == "orders" and params["status"] == "all":
+            return [{"symbol": "WIDE", "status": "filled"}]
+        return read(path, **params)
+
+    api.get = history
+    with pytest.raises(ValueError, match="orders today"):
+        stock_paper.check(api, {"cohort": "W2"}, True)
+    assert json.loads(stock_paper.ARM.read_text()) == {"cohort": "W1"}

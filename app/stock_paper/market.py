@@ -1,9 +1,9 @@
-"""W1. Fixed paper and market-data origins. No account mutations."""
+"""W1 and W2. Fixed paper and market-data origins. No account mutations."""
 
-from datetime import datetime, time
-from decimal import Decimal, ROUND_CEILING
 import math
 import re
+from datetime import datetime, time
+from decimal import ROUND_CEILING, Decimal
 from time import sleep
 from zoneinfo import ZoneInfo
 
@@ -63,7 +63,7 @@ class Client:
     def assets(self):
         rows = self.get("assets", status="active", asset_class="us_equity")
         if not isinstance(rows, list):
-            raise ValueError("Malformed asset response")
+            raise ValueError("Malformed asset response")  # noqa: TRY004 - reject invalid broker data
         names = {
             x["symbol"]
             for x in rows
@@ -110,15 +110,15 @@ def candidate(row, at):
         ):
             return None
         limit = Decimal(str(ask)).quantize(Decimal(".01"), rounding=ROUND_CEILING)
-        return dict(
-            limit=str(limit),
-            turnover=volume * close,
-            change_pct=round((close / opening - 1) * 100, 3),
-            bid=bid,
-            ask=ask,
-            quote_at=q["t"],
-            bar_at=m["t"],
-        )
+        return {
+            "limit": str(limit),
+            "turnover": volume * close,
+            "change_pct": round((close / opening - 1) * 100, 3),
+            "bid": bid,
+            "ask": ask,
+            "quote_at": q["t"],
+            "bar_at": m["t"],
+        }
     except (KeyError, TypeError, ValueError, OverflowError):
         return None
 
@@ -140,12 +140,12 @@ def sweep(api, names, clock=now_et, pause=sleep, progress=None):
                 rows.append({"symbol": s, **item})
         if progress:
             progress(
-                dict(
-                    universe=len(names),
-                    requested=i + len(chunk),
-                    received=count,
-                    eligible=len(rows),
-                )
+                {
+                    "universe": len(names),
+                    "requested": i + len(chunk),
+                    "received": count,
+                    "eligible": len(rows),
+                }
             )
     return sorted(rows, key=lambda x: (-x["turnover"], x["symbol"]))
 

@@ -1,19 +1,30 @@
-"""Private W1 runtime. Scanner and execution run in separate resource groups."""
+"""Private W2 runtime. Scanner and execution run in separate resource groups."""
 
 import argparse
 import fcntl
 import hashlib
 import json
 import os
-from pathlib import Path
 import subprocess
 import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
 
 import httpx
 
 from app.operations.monitor import notify, write_json
-from app.stock_paper.market import Client, now_et, stamp, sweep, market_open
-from app.stock_paper.engine import Engine, capacity, require_flat
+from app.stock_paper.engine import (
+    COHORT,
+    FINAL,
+    MAX_ATTEMPTS,
+    MAX_SLOTS,
+    Engine,
+    account_id,
+    capacity,
+    ledger,
+    require_flat,
+)
+from app.stock_paper.market import Client, market_open, now_et, stamp, sweep
 
 ROOT = Path(__file__).resolve().parents[1]
 STATE = Path("/root/trader-lab")
@@ -26,11 +37,11 @@ def identity():
     commit = subprocess.check_output(
         ["git", "rev-parse", "HEAD"], cwd=ROOT, text=True
     ).strip()
-    return dict(
-        cohort="W1",
-        release=commit,
-        key=hashlib.sha256(os.environ["ALPACA_API_KEY"].encode()).hexdigest(),
-    )
+    return {
+        "cohort": COHORT,
+        "release": commit,
+        "key": hashlib.sha256(os.environ["ALPACA_API_KEY"].encode()).hexdigest(),
+    }
 
 
 def allowed(signature):
@@ -63,18 +74,19 @@ def check(api, signature, enable):
     api.snapshots(["SPY"])
     if not (OLD / "KILL_SWITCH").is_file() or LEGACY_ARM.exists():
         raise ValueError("Legacy observer is not disarmed")
-    journal = STATE / "paper/ledger.json"
+    journal = STATE / "paper-w2/ledger.json"
+    saved = None
     if journal.exists():
-        from app.stock_paper.engine import account_id, ledger, FINAL
-
         saved = json.loads(journal.read_text())
         if (
-            saved["account"] != account_id(account)
-            or ledger(saved["orders"])["qty"]
+            saved.get("cohort") != COHORT
+            or saved["account"] != account_id(account)
+            or ledger(saved["orders"])["slots"]
             or any(o["status"] not in FINAL for o in saved["orders"])
         ):
             raise ValueError("Unreconciled local ledger")
-    else:
+    # A failed upgrade can leave an empty W2 ledger while W1 resumes.
+    if saved is None or not saved["orders"] or saved["date"] != str(now_et().date()):
         previous = api.get(
             "orders",
             status="all",
@@ -88,23 +100,22 @@ def check(api, signature, enable):
                 "No local journal and paper orders today. Reconcile before setup"
             )
     if enable:
-        from app.stock_paper.engine import account_id
-
         if not journal.exists():
             write_json(
                 journal,
-                dict(
-                    date=str(now_et().date()),
-                    account=account_id(account),
-                    cohort="W1",
-                    orders=[],
-                ),
+                {
+                    "date": str(now_et().date()),
+                    "account": account_id(account),
+                    "cohort": COHORT,
+                    "orders": [],
+                    "portfolio": ledger([]),
+                },
             )
         if (STATE / "KILL_SWITCH").exists() or (ROOT / "KILL_SWITCH").exists():
             raise ValueError("Paper stop active")
         write_json(ARM, signature)
     print(
-        f"W1 checked {len(roster)} active tradable US equities. Paper enabled={allowed(signature)}"
+        f"W2 checked {len(roster)} active tradable US equities. Paper enabled={allowed(signature)}. Positions={MAX_SLOTS} Daily attempts={MAX_ATTEMPTS}"
     )
 
 
@@ -120,7 +131,7 @@ def scan(api):
     day = str(now_et().date())
     roster = json.loads(path.read_text()) if path.exists() else {}
     if roster.get("date") != day:
-        roster = dict(date=day, symbols=api.assets())
+        roster = {"date": day, "symbols": api.assets()}
         write_json(path, roster)
 
     def progress(values):
@@ -135,40 +146,38 @@ def scan(api):
         stream.write(json.dumps(current) + "\n")
 
 
-def run(api, signature):
-    def alert(message):
-        print(message, flush=True)
-        order = engine.orders[-1]
-        code = f"paper_{len(engine.orders)}_{order['status']}_{order['filled']}"
-        notify(STATE, code, message)
+def latest_picks():
+    path = STATE / "sweep.json"
+    if not path.exists() or not Engine.entry_window(now_et()):
+        return []
+    try:
+        scan = json.loads((STATE / "scan.json").read_text())
+        data = json.loads(path.read_text())
+        if (
+            scan["phase"] in {"running", "complete"}
+            and data["phase"] == "complete"
+            and data["requested"] == data["universe"]
+            and 0 <= (now_et() - stamp(data["at"])).total_seconds() <= 150
+        ):
+            return [{"symbol": x["symbol"]} for x in data["picks"]]
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        print(f"Scan unavailable: {type(exc).__name__}", flush=True)
+    return []
 
-    engine = Engine(api, STATE / "paper", lambda: allowed(signature), alert=alert)
+
+def run(api, signature, deliveries):
+    def alert(item, message):
+        print(message, flush=True)
+        cid = item["client_order_id"].replace("-", "_")
+        code = f"{cid}_{item['status']}_{item['filled']}"
+        deliveries.submit(notify, STATE, code, message)
+
+    engine = Engine(api, STATE / "paper-w2", lambda: allowed(signature), alert=alert)
     if not engine.book and not ARM.exists():
         status("trader", phase="disabled", enabled=False)
         return
     while True:
-        path = STATE / "sweep.json"
-        picks = []
-        if (
-            engine.entry_window(now_et())
-            and path.exists()
-            and not engine.book.get("position", {}).get("qty")
-            and (
-                not engine.orders
-                or engine.orders[-1]["status"]
-                in {"filled", "expired", "canceled", "rejected"}
-            )
-        ):
-            scan_status = json.loads((STATE / "scan.json").read_text())
-            data = json.loads(path.read_text())
-            if (
-                scan_status["phase"] in {"running", "complete"}
-                and data["phase"] == "complete"
-                and data["requested"] == data["universe"]
-                and 0 <= (now_et() - stamp(data["at"])).total_seconds() <= 150
-            ):
-                picks = data["picks"]
-        phase = engine.tick(picks)
+        phase = engine.tick(latest_picks())
         status("trader", phase=phase, enabled=allowed(signature), **engine.mark)
         if phase in {"flat", "daily limit", "scanning"}:
             return
@@ -191,8 +200,9 @@ def main():
             elif task == "scan":
                 scan(api)
             else:
-                run(api, identity())
-        except Exception as exc:
+                with ThreadPoolExecutor(max_workers=1) as deliveries:
+                    run(api, identity(), deliveries)
+        except Exception as exc:  # noqa: BLE001 - redact all broker errors at the CLI boundary
             detail = type(exc).__name__
             if isinstance(exc, httpx.HTTPStatusError):
                 detail += f" HTTP {exc.response.status_code}"
@@ -212,7 +222,7 @@ def main():
                 "Paper account blocked",
             }:
                 detail = str(exc)
-            message = f"W1 {task} failed ({detail}). Check paper account, orders and service journal."
+            message = f"W2 {task} failed ({detail}). Check paper account, orders and service journal."
             status("scan" if task == "scan" else "trader", phase=message, enabled=False)
             notify(STATE, "paper_fault_" + task.replace("-", "_"), message)
             raise SystemExit(message) from None

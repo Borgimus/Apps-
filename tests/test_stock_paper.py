@@ -241,12 +241,16 @@ def test_stop_and_no_arm_default(tmp_path, monkeypatch):
     for name in ("ROOT", "STATE", "OLD"):
         (tmp_path / name).mkdir()
         monkeypatch.setattr(stock_paper, name, tmp_path / name)
+    monkeypatch.setattr(stock_paper, "LEGACY_ARM", tmp_path / "legacy_marker")
     monkeypatch.setattr(stock_paper, "ARM", tmp_path / "enabled")
     (stock_paper.OLD / "KILL_SWITCH").touch()
     assert not stock_paper.allowed({})
     stock_paper.ARM.write_text('{"key":"paper"}')
     assert not stock_paper.allowed({"key": "changed"})
     assert stock_paper.allowed({"key": "paper"})
+    stock_paper.LEGACY_ARM.touch()
+    assert not stock_paper.allowed({"key": "paper"})
+    stock_paper.LEGACY_ARM.unlink()
     (stock_paper.STATE / "KILL_SWITCH").touch()
     assert not stock_paper.allowed({"key": "paper"})
 

@@ -18,6 +18,7 @@ from app.stock_paper.engine import Engine, capacity, require_flat
 ROOT = Path(__file__).resolve().parents[1]
 STATE = Path("/root/trader-lab")
 OLD = Path("/root/trader-release")
+LEGACY_ARM = Path("/root/.session_armed")
 ARM = STATE / "paper-enabled.json"
 
 
@@ -39,7 +40,7 @@ def allowed(signature):
         and not (STATE / "KILL_SWITCH").exists()
         and not (ROOT / "KILL_SWITCH").exists()
         and (OLD / "KILL_SWITCH").is_file()
-        and not Path("/root/.session_armed").exists()
+        and not LEGACY_ARM.exists()
         and valid_marker(signature)
     )
 
@@ -60,7 +61,7 @@ def check(api, signature, enable):
     if "SPY" not in roster:
         raise ValueError("Incomplete asset master")
     api.snapshots(["SPY"])
-    if not (OLD / "KILL_SWITCH").is_file() or Path("/root/.session_armed").exists():
+    if not (OLD / "KILL_SWITCH").is_file() or LEGACY_ARM.exists():
         raise ValueError("Legacy observer is not disarmed")
     journal = STATE / "paper/ledger.json"
     if journal.exists():

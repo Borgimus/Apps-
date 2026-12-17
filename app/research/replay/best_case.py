@@ -1,4 +1,4 @@
-"""Observed-extreme sensitivity checks for the two arms of S1."""
+"""Observed-extreme sensitivity checks for the S1 and S3."""
 from collections import deque
 from math import isclose
 from statistics import mean
@@ -38,19 +38,19 @@ def fill_extremes(candidate, control):
 def verify_original(result, expected):
     fields = ("status", "checks", "unresolved")
     if any(result[key] != expected.get(key) for key in fields):
-        raise ValueError("S1 replay did not reproduce the original missing outcomes or gate results")
+        raise ValueError("Sensitivity replay did not reproduce the original missing outcomes or gate results")
     actual, original = result["primary"], expected["primary"]
     if any(actual[key] != original[key] for key in ("n", "candidate_days", "control_days")):
-        raise ValueError("S1 replay did not reproduce the original sample sizes")
+        raise ValueError("Sensitivity replay did not reproduce the original sample sizes")
     for key in ("mean_bps", "t"):
         a, b = actual[key], original[key]
         if a != b and (a is None or b is None or not isclose(a, b, rel_tol=1e-10, abs_tol=1e-8)):
-            raise ValueError(f"S1 replay did not reproduce the original {key}")
+            raise ValueError(f"Sensitivity replay did not reproduce the original {key}")
 
 
 def best_case(source, rule, expected, *, progress=None):
-    if expected.get("id") != "S1" or expected.get("feed") != "sip":
-        raise ValueError("The baseline must be the original S1 SIP report")
+    if rule.id not in {"S1", "S3"} or expected.get("id") != rule.id or expected.get("feed") != "sip":
+        raise ValueError(f"The baseline must be the original {rule.id} SIP report")
     arms = {rule.id: [], rule.control: []}
     markets, spy_days = [], []
     prior = deque(maxlen=20)
@@ -60,7 +60,7 @@ def best_case(source, rule, expected, *, progress=None):
         if index.get("SPY"):
             spy_days.append(session.day)
         if progress and len(markets) % 250 == 0:
-            progress(f"S1 best-case: processed {len(markets)} sessions through {session.day}")
+            progress(f"{rule.id} best-case: processed {len(markets)} sessions through {session.day}")
         for signal in replay_day(session, rule, prior):
             arm = arm_name(signal)
             if arm not in arms:
@@ -73,13 +73,19 @@ def best_case(source, rule, expected, *, progress=None):
 
     prior.clear()
     if progress:
-        progress(f"S1 best-case: replayed {len(markets)} sessions, checking the original statistics")
+        progress(f"{rule.id} best-case: replayed {len(markets)} sessions, checking the original statistics")
     candidate, control = arms[rule.id], arms[rule.control]
     original = evaluate_primary(rule, candidate, control, markets, spy_days)
     verify_original(original, expected)
+    if expected.get("market_days") is not None and len(markets) != expected["market_days"]:
+        raise ValueError("SIP replay calendar count changed")
     filled_candidate, filled_control, fills = fill_extremes(candidate, control)
+    counts = expected.get("missing_by_arm")
+    if counts and (fills["30m"]["candidate_filled"] != counts.get(rule.id, 0)
+                   or fills["30m"]["control_filled"] != counts.get(rule.control, 0)):
+        raise ValueError("SIP arm gap counts changed")
     if progress:
-        progress("S1 best-case: original statistics matched, evaluating the hypothetical fills")
+        progress(f"{rule.id} best-case: original statistics matched, evaluating the hypothetical fills")
     hypothetical = evaluate_primary(rule, filled_candidate, filled_control, markets, spy_days)
     horizons = {}
     for exit_id in EXITS:
@@ -90,7 +96,7 @@ def best_case(source, rule, expected, *, progress=None):
             scenarios[str(cost)] = {"candidate_mean_net_bps": own, "control_mean_net_bps": comparison,
                                     "incremental_mean_bps": own - comparison}
         horizons[exit_id] = {**fills[exit_id], "scenarios": scenarios}
-    return {"id": "S1", "phase": "best_case_sensitivity", "feed": "sip", "baseline_match": True,
+    return {"id": rule.id, "phase": "best_case_sensitivity", "feed": "sip", "baseline_match": True,
             "baseline_code_commit": expected.get("code_commit"), "market_days": len(markets),
             "method": "Fill missing candidates with the pooled observed maximum and missing controls with the pooled observed minimum at each horizon.",
             "original": original, "best_case": hypothetical, "horizons": horizons}

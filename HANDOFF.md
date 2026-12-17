@@ -1,3 +1,7 @@
+# December 16, 2026 | [Integrated release and evidence](evaluation/december_release.md)
+
+The original observer remains a benchmark only. See the release notes before using the archived instructions below.
+
 # Current operating state - November 3, 2026
 
 The VPS runs free IEX equity research with broker orders disabled. The latest verified deployed release is `b410e9d5ffbc62f1b19b22be82a1d0d8cf3489cd`; this cumulative-review update still needs installation on the host. The maintained code branch is `agent/operational-recovery-2026-10-24`. PR #32 targets the older operational branch and must pass review/CI before merge.

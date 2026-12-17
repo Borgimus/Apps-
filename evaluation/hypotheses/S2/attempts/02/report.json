@@ -1,0 +1,34 @@
+{
+  "broker_entries_enabled": false,
+  "checks": {
+    "100_independent_candidate_days": true,
+    "history_at_least_five_years": true,
+    "nonnegative_net_20_bps": false,
+    "positive_net_10_bps": false,
+    "positive_temporal_splits": false,
+    "primary_outcomes_resolved": true,
+    "primary_t_at_least_three": false,
+    "year_contribution_at_most_40_percent": false
+  },
+  "code_commit": "04f3027a30b1f5686ca70a5447e30d13f3d60ba2",
+  "feed": "sip",
+  "id": "S2",
+  "phase": "historical_screen",
+  "preregistration_commit": "7ce9abe263ed543c766a0d06d6011291b74c03a5",
+  "primary": {
+    "block_bootstrap_ci_bps": [
+      -2.282511123546572,
+      2.1124256622129454
+    ],
+    "candidate_days": 1451,
+    "control_days": 774,
+    "mean_bps": 0.04598189550638103,
+    "n": 1667,
+    "se_bps": 1.1711733663179384,
+    "t": 0.03926139103636201
+  },
+  "provenance": "Imported VPS terminal summary and PR #37 audit. Full raw report remains on VPS. Transition time is import time.",
+  "reason": "Historical screening gates failed",
+  "status": "killed",
+  "unresolved": 0
+}

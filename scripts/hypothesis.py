@@ -24,11 +24,14 @@ from app.research.replay.calibrate import frozen_parity, random_entry_rejection
 from app.research.replay.report import json_write, save_report
 from app.research.replay.sources import ArchiveSource, HistoricalSource
 
-INTRADAY = ("S1", "S2", "S3", "A3", "A5")
-SIP_CACHE_ONLY = {"A3", "A5"}
+INTRADAY = ("S1", "S2", "S3", "A3", "A5", "A4", "A6")
+SIP_CACHE_ONLY = {"A3", "A5", "A4", "A6"}
 
 
 def rule_for(root, h):
+    if h in ("A4", "A6"):
+        from app.hypotheses.morning import Seasonality, Breadth
+        return Seasonality() if h == "A4" else Breadth()
     if h == "A3":
         from app.hypotheses.a3_opening_gap import OpeningGap
         return OpeningGap()
@@ -78,7 +81,7 @@ def historical_screen(root, h, feed, cache):
         if cache_only and feed != "sip":
             raise ValueError(f"{h} requires its preregistered SIP feed")
         with (AlpacaHistory(None, None, cache) if cache_only else history(cache)) as source:
-            data = study(root, intraday_source(source, rule, feed), rule, scratch_dir=cache,
+            data = study(root, intraday_source(source, rule, feed, scratch_dir=cache), rule, scratch_dir=cache,
                          progress=progress)
         if h == "A3":
             data["input_classifications_by_symbol"] = rule.coverage
@@ -196,7 +199,7 @@ def main():
     audit.add_argument("id", choices=["S1", "S3"])
     audit.add_argument("--feed", required=True, choices=["iex", "sip"])
     audit.add_argument("--output", required=True, type=Path)
-    sensitivity = sub.add_parser("s1-best-case", help="Check S1 sensitivity to observed-extreme missing returns")
+    sensitivity = sub.add_parser("s1-best-case", aliases=["s3-best-case"], help="Check S1/S3 sensitivity to observed-extreme missing returns")
     sensitivity.add_argument("--baseline", required=True, type=Path)
     sensitivity.add_argument("--output", required=True, type=Path)
     f = sub.add_parser("report")
@@ -232,15 +235,15 @@ def main():
         report.update(feed=args.feed, code_commit=sha(ROOT))
         json_write(args.output, report)
         print(json.dumps({k: v for k, v in report.items() if k != "gaps"}, sort_keys=True))
-    elif args.command == "s1-best-case":
+    elif args.command in {"s1-best-case", "s3-best-case"}:
         from app.research.replay.best_case import best_case
 
         if args.output.resolve() == args.baseline.resolve():
-            parser.error("Use a separate output path for the S1 sensitivity report")
+            parser.error("Use a separate output path for the sensitivity report")
         baseline = json.loads(args.baseline.read_text(encoding="utf-8"))
         scratch_dir = args.output.parent
         scratch_dir.mkdir(parents=True, exist_ok=True)
-        rule = rule_for(ROOT, "S1")
+        rule = rule_for(ROOT, args.command[:2].upper())
         with AlpacaHistory(None, None, args.cache) as source:
             report = best_case(intraday_source(source, rule, "sip", scratch_dir=scratch_dir),
                                rule, baseline, progress=progress)

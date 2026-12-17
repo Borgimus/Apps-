@@ -29,6 +29,19 @@
         }
       ]
     },
+    "A4": {
+      "name": "Recurring time-of-day demand",
+      "preregistration": "evaluation/hypotheses/A4/preregistration.md",
+      "status": "registered",
+      "transitions": [
+        {
+          "at": "2026-12-17T00:42:37.521725+00:00",
+          "commit": "02c72dfd4a0cf032af1128e8e39307942758eb89",
+          "path": "evaluation/hypotheses/A4/preregistration.md",
+          "status": "registered"
+        }
+      ]
+    },
     "A5": {
       "name": "QQQ catch-up relative to SPY",
       "preregistration": "evaluation/hypotheses/A5/preregistration.md",
@@ -55,6 +68,19 @@
           "path": "evaluation/hypotheses/A5/attempts/01/report.json",
           "reason": "Historical screening gates failed",
           "status": "killed"
+        }
+      ]
+    },
+    "A6": {
+      "name": "Cross-sector breadth",
+      "preregistration": "evaluation/hypotheses/A6/preregistration.md",
+      "status": "registered",
+      "transitions": [
+        {
+          "at": "2026-12-17T00:42:37.521738+00:00",
+          "commit": "02c72dfd4a0cf032af1128e8e39307942758eb89",
+          "path": "evaluation/hypotheses/A6/preregistration.md",
+          "status": "registered"
         }
       ]
     },
@@ -177,9 +203,18 @@
     "O1": {
       "evidence": "evaluation/free_equity_research_2026_10_24.md",
       "name": "Frozen IEX observer",
-      "reason": "Existing operational protocol",
-      "status": "forward",
-      "transitions": []
+      "reason": "Development and holdout failed. Continue unchanged as a benchmark only.",
+      "report_path": "evaluation/hypotheses/O1/report.json",
+      "status": "killed",
+      "transitions": [
+        {
+          "at": "2026-12-17T00:42:37.508712+00:00",
+          "commit": "252ebf1bac01d6d79eda4d92ae817a0e9a438bcf",
+          "path": "evaluation/hypotheses/O1/report.json",
+          "reason": "Development and holdout failed. Continue unchanged as a benchmark only.",
+          "status": "killed"
+        }
+      ]
     },
     "P1": {
       "evidence": "evaluation/one_contract_cohort_freeze.md",
@@ -248,8 +283,8 @@
     "S1": {
       "name": "Sector-relative reversal",
       "preregistration": "evaluation/hypotheses/S1/preregistration.md",
-      "reason": "Historical bars require an existing Alpaca key pair or a matching local cache",
-      "report_path": "evaluation/hypotheses/S1/attempts/01/report.json",
+      "reason": "27 unresolved primary outcomes in SIP replay",
+      "report_path": "evaluation/hypotheses/S1/attempts/02/report.json",
       "status": "blocked",
       "transitions": [
         {
@@ -271,15 +306,29 @@
           "path": "evaluation/hypotheses/S1/attempts/01/report.json",
           "reason": "Historical bars require an existing Alpaca key pair or a matching local cache",
           "status": "blocked"
+        },
+        {
+          "at": "2026-12-17T00:42:37.511248+00:00",
+          "commit": "04f3027a30b1f5686ca70a5447e30d13f3d60ba2",
+          "path": "evaluation/hypotheses/S1/attempts/02/report.json",
+          "reason": null,
+          "status": "screening"
+        },
+        {
+          "at": "2026-12-17T00:42:37.512339+00:00",
+          "commit": "04f3027a30b1f5686ca70a5447e30d13f3d60ba2",
+          "path": "evaluation/hypotheses/S1/attempts/02/report.json",
+          "reason": "27 unresolved primary outcomes in SIP replay",
+          "status": "blocked"
         }
       ]
     },
     "S2": {
       "name": "Failed opening-range breakdown",
       "preregistration": "evaluation/hypotheses/S2/preregistration.md",
-      "reason": "Historical bars require an existing Alpaca key pair or a matching local cache",
-      "report_path": "evaluation/hypotheses/S2/attempts/01/report.json",
-      "status": "blocked",
+      "reason": "Historical screening gates failed",
+      "report_path": "evaluation/hypotheses/S2/attempts/02/report.json",
+      "status": "killed",
       "transitions": [
         {
           "at": "2026-11-22T17:11:57+00:00",
@@ -300,14 +349,28 @@
           "path": "evaluation/hypotheses/S2/attempts/01/report.json",
           "reason": "Historical bars require an existing Alpaca key pair or a matching local cache",
           "status": "blocked"
+        },
+        {
+          "at": "2026-12-17T00:42:37.515360+00:00",
+          "commit": "04f3027a30b1f5686ca70a5447e30d13f3d60ba2",
+          "path": "evaluation/hypotheses/S2/attempts/02/report.json",
+          "reason": null,
+          "status": "screening"
+        },
+        {
+          "at": "2026-12-17T00:42:37.516287+00:00",
+          "commit": "04f3027a30b1f5686ca70a5447e30d13f3d60ba2",
+          "path": "evaluation/hypotheses/S2/attempts/02/report.json",
+          "reason": "Historical screening gates failed",
+          "status": "killed"
         }
       ]
     },
     "S3": {
       "name": "Sector-confirmed relative strength",
       "preregistration": "evaluation/hypotheses/S3/preregistration.md",
-      "reason": "Historical bars require an existing Alpaca key pair or a matching local cache",
-      "report_path": "evaluation/hypotheses/S3/attempts/01/report.json",
+      "reason": "98 unresolved primary outcomes in SIP replay",
+      "report_path": "evaluation/hypotheses/S3/attempts/02/report.json",
       "status": "blocked",
       "transitions": [
         {
@@ -328,6 +391,20 @@
           "commit": "cb667500ce4181feff8141fb7150cfce1cb4e942",
           "path": "evaluation/hypotheses/S3/attempts/01/report.json",
           "reason": "Historical bars require an existing Alpaca key pair or a matching local cache",
+          "status": "blocked"
+        },
+        {
+          "at": "2026-12-17T00:42:37.518881+00:00",
+          "commit": "04f3027a30b1f5686ca70a5447e30d13f3d60ba2",
+          "path": "evaluation/hypotheses/S3/attempts/02/report.json",
+          "reason": null,
+          "status": "screening"
+        },
+        {
+          "at": "2026-12-17T00:42:37.520278+00:00",
+          "commit": "04f3027a30b1f5686ca70a5447e30d13f3d60ba2",
+          "path": "evaluation/hypotheses/S3/attempts/02/report.json",
+          "reason": "98 unresolved primary outcomes in SIP replay",
           "status": "blocked"
         }
       ]

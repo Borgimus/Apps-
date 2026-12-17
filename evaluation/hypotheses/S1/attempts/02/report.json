@@ -1,0 +1,39 @@
+{
+  "broker_entries_enabled": false,
+  "checks": {
+    "100_independent_candidate_days": true,
+    "history_at_least_five_years": true,
+    "nonnegative_net_20_bps": false,
+    "positive_net_10_bps": false,
+    "positive_temporal_splits": false,
+    "primary_outcomes_resolved": false,
+    "primary_t_at_least_three": false,
+    "year_contribution_at_most_40_percent": false
+  },
+  "code_commit": "04f3027a30b1f5686ca70a5447e30d13f3d60ba2",
+  "feed": "sip",
+  "id": "S1",
+  "market_days": 2738,
+  "missing_by_arm": {
+    "S1": 18,
+    "ordinary_dip": 9
+  },
+  "phase": "historical_screen",
+  "preregistration_commit": "7ce9abe263ed543c766a0d06d6011291b74c03a5",
+  "primary": {
+    "block_bootstrap_ci_bps": [
+      -13.076472171604985,
+      -6.472010799983355
+    ],
+    "candidate_days": 2448,
+    "control_days": 1730,
+    "mean_bps": -9.66489346484147,
+    "n": 2653,
+    "se_bps": 1.7275746731325787,
+    "t": -5.594486661069359
+  },
+  "provenance": "Imported VPS terminal summary and PR #37 audit. Full raw report remains on VPS. Transition time is import time.",
+  "reason": "27 unresolved primary outcomes in SIP replay",
+  "status": "blocked",
+  "unresolved": 27
+}

@@ -72,7 +72,8 @@ def progress(message):
     print(message, file=sys.stderr, flush=True)
 
 
-def historical_screen(root, h, feed, cache):
+def historical_screen(root, h, feed, cache, *, scratch_dir=None):
+    scratch_dir = scratch_dir or cache
     if h in INTRADAY:
         from app.research.replay.study import study
 
@@ -81,7 +82,7 @@ def historical_screen(root, h, feed, cache):
         if cache_only and feed != "sip":
             raise ValueError(f"{h} requires its preregistered SIP feed")
         with (AlpacaHistory(None, None, cache) if cache_only else history(cache)) as source:
-            data = study(root, intraday_source(source, rule, feed, scratch_dir=cache), rule, scratch_dir=cache,
+            data = study(root, intraday_source(source, rule, feed, scratch_dir=scratch_dir), rule, scratch_dir=scratch_dir,
                          progress=progress)
         if h == "A3":
             data["input_classifications_by_symbol"] = rule.coverage

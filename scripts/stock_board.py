@@ -1,10 +1,12 @@
 """Read-only paper status. Bind only to the machine's Tailscale IPv4 address."""
 
+import json
+import subprocess
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from ipaddress import ip_address, ip_network
-import json
 from pathlib import Path
-import subprocess
+
+from app.stock_paper.engine import COHORT, MAX_ATTEMPTS, MAX_SLOTS
 
 ROOT = Path("/root/trader-lab")
 PAGE = (Path(__file__).resolve().parents[1] / "app/stock_paper/board.htm").read_bytes()
@@ -15,22 +17,24 @@ def summary(root):
         path = root / name
         return json.loads(path.read_text()) if path.is_file() else {}
 
-    book = read("paper/ledger.json")
-    return dict(
-        cohort="W1",
-        date=book.get("date"),
-        position=book.get("position"),
-        orders=book.get("orders", []),
-        trader=read("trader.json"),
-        scan=read("scan.json"),
-        stopped=(root / "KILL_SWITCH").exists(),
-        leaders=read("sweep.json").get("picks", [])[:5],
-        research=[
-            read(f"research/{s}.json") or dict(id=s, status="queued")
+    book = read("paper-w2/ledger.json")
+    return {
+        "cohort": COHORT,
+        "max_slots": MAX_SLOTS,
+        "max_attempts": MAX_ATTEMPTS,
+        "date": book.get("date"),
+        "portfolio": book.get("portfolio"),
+        "orders": book.get("orders", []),
+        "trader": read("trader.json"),
+        "scan": read("scan.json"),
+        "stopped": (root / "KILL_SWITCH").exists(),
+        "leaders": read("sweep.json").get("picks", [])[:5],
+        "research": [
+            read(f"research/{s}.json") or {"id": s, "status": "queued"}
             for s in ("A6", "A4", "S3", "S1")
         ],
-        v1=read("v1/capture.json"),
-    )
+        "v1": read("v1/capture.json"),
+    }
 
 
 class Handler(BaseHTTPRequestHandler):

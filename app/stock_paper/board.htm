@@ -1,13 +1,13 @@
 <!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>W1 • Paper trading</title>
+<title>W2 • Paper trading</title>
 <style>
 *{box-sizing:border-box}body{background:#0a141f;color:#edf4ff;margin:auto;max-width:840px;padding:20px;font:15px system-ui;font-variant-numeric:tabular-nums}
-header{display:flex;align-items:center;justify-content:space-between;color:#8fe5cf;font-weight:700;letter-spacing:1px}h1{margin:18px 0 5px;font-size:27px}h2{font-size:17px;margin:0 0 12px}section{margin:15px 0;padding:17px;background:#132332;border:1px solid #253c4c;border-radius:14px}small,p,th{color:#acbed0;font-weight:400}p{line-height:1.55;margin:7px 0}strong{font-size:22px;color:#8fe5cf}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px 5px;border-bottom:1px solid #304454}td:last-child,th:last-child{text-align:right}#orders{font-size:14px}#orders td:first-child{white-space:nowrap} #state:first-letter{text-transform:uppercase}@media(max-width:460px){#orders{font-size:13px}#orders td,#orders th{padding:10px 2px}#orders td{overflow-wrap:anywhere}#fills{padding:13px}}#state{overflow-wrap:anywhere}.warn{color:#ffd08b}progress{width:100%;accent-color:#70dec7}#fills{overflow-x:auto}#pnl{float:right}small{font-size:13px}
+header{display:flex;align-items:center;justify-content:space-between;color:#8fe5cf;font-weight:700;letter-spacing:1px}h1{margin:18px 0 5px;font-size:27px}h2{font-size:17px;margin:0 0 12px}section{margin:15px 0;padding:17px;background:#132332;border:1px solid #253c4c;border-radius:14px}small,p,th{color:#acbed0;font-weight:400}p{line-height:1.55;margin:7px 0}strong{font-size:22px;color:#8fe5cf}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:10px 5px;border-bottom:1px solid #304454}td:last-child,th:last-child{text-align:right}#orders{font-size:14px}#orders td:first-child{white-space:nowrap} #state:first-letter{text-transform:uppercase}@media(max-width:460px){#orders{font-size:13px}#orders td,#orders th{padding:10px 2px}#orders td{overflow-wrap:anywhere}#fills{padding:13px}}#state{overflow-wrap:anywhere}.warn{color:#ffd08b}progress{width:100%;accent-color:#70dec7}section{overflow-x:auto}#positions{font-size:13px}#positions td,#positions th{padding:9px 3px}#pnl{float:right}small{font-size:13px}
 </style>
-<header><span>W1 &nbsp; / &nbsp; PAPER ONLY</span><small id="date"></small></header>
+<header><span>W2 &nbsp; / &nbsp; PAPER ONLY</span><small id="date"></small></header>
 <h1 id="state">Connecting…</h1><small id="stamp"></small>
-<section><strong id="pnl"></strong><h2>Realized · session</h2><p id="position"></p><small>Simulated broker fills · USD before fees</small></section>
+<section><strong id="pnl"></strong><h2>Realized · session</h2><p id="counts"></p><table id="positions"></table><p id="exposure"></p><small>Simulated broker fills · USD before fees</small></section>
 <section id="fills"><h2>Orders and fills</h2><table id="orders"></table><p id="empty"></p></section>
 <section><h2>US equities · IEX</h2><progress id="bar" max="1" value="0"></progress><p id="coverage"></p><small id="names"></small></section>
 <section><h2>Research queue</h2><table id="research"></table><p id="options"></p></section>
@@ -26,13 +26,19 @@ async function refresh(){
  try{
  const res=await fetch('/status',{signal:AbortSignal.timeout(5000)})
  if(!res.ok)throw Error()
- const d=await res.json(),s=d.trader,p=d.position,c=d.scan
+ const d=await res.json(),s=d.trader,p=d.portfolio,c=d.scan
  const stale=!s.at||Date.now()-Date.parse(s.at)>100000
  put('state',(stale?'Last update · ':'')+(d.stopped?'Stop requested':s.phase||'Awaiting session'))
  el('state').className=stale||d.stopped||!s.enabled?'warn':''
  put('stamp',s.at?new Date(s.at).toLocaleString('en-US',{timeZone:'America/New_York'})+' ET · '+(s.enabled?'Paper pilot enabled':'Entries paused'):'Waiting for first heartbeat')
  put('date',d.date||'');put('pnl',p?usd(p.realized):'—');el('pnl').style.color=p&&p.realized<0?'#ffab97':'#8fe5cf'
- put('position',p?.qty?p.qty+' × '+p.symbol+' at $'+p.entry+(s.mark&&p.symbol===s.symbol?' · Mark '+usd(s.mark)+' · Open '+usd(s.unrealized):''):'No recorded open fill')
+ const holdings=Object.entries(p?.positions||{})
+ put('counts',holdings.length+' open · '+(p?.slots||0)+'/'+d.max_slots+' slots used · '+(p?.attempts||0)+'/'+d.max_attempts+' entries attempted')
+ table('positions',['Stock','Qty','Entry','Mark','Open P&L'],holdings.map(([sym,pos])=>{
+ const a=s.marks?.[sym]
+ return [sym,pos.qty,usd(pos.entry),a?usd(a.mark):'—',a?usd(a.unrealized):'—']
+ }))
+ put('exposure','Open cost · '+usd(holdings.reduce((sum,[,x])=>sum+x.qty*Number(x.entry),0)))
  table('orders',['ET','Stock','Status','Filled','Avg $'],[...d.orders].reverse().map(o=>[et(o.updated||o.sent),o.symbol+' '+o.side,o.status.replaceAll('_',' '),o.filled+'/'+o.qty,o.price||'—']))
  put('empty',d.orders.length?'':'No paper orders recorded.')
  el('bar').value=c.universe?c.requested/c.universe:0

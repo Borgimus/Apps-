@@ -9,20 +9,36 @@ import pytest
 
 
 @pytest.mark.parametrize(
-    "case", ["success", "busy", "dashboard", "arming", "stopped", "session"]
+    ("alerts", "case"),
+    [
+        (alerts, case)
+        for alerts in (False, True)
+        for case in ("success", "busy", "arming", "stopped", "session")
+    ]
+    + [
+        (False, "dashboard"),
+        (True, "exposure"),
+        (True, "before_exit"),
+        (True, "at_exit"),
+        (True, "early"),
+    ],
 )
-def test_upgrade(tmp_path, case):
+def test_upgrade(tmp_path, case, alerts):
     state = tmp_path / "trader-lab"
     old = tmp_path / "trader-lab-34cf006742abfb8057126af19ce244f8b8e0009d"
+    if alerts:
+        old = tmp_path / "trader-lab-bac1918cc29bb10345ea6067308c65941f9464aa"
     new = tmp_path / ("trader-lab-" + "f" * 40)
     units = tmp_path / "units"
     commands = tmp_path / "bin"
     units.mkdir()
     commands.mkdir()
-    (state / "paper").mkdir(parents=True)
-    (state / "paper/ledger.json").write_text("unchanged")
+    journal = state / ("paper-w2" if alerts else "paper") / "ledger.json"
+    journal.parent.mkdir(parents=True)
+    journal.write_text("unchanged")
     (state / "release").write_text(str(old))
-    (state / "paper-enabled.json").write_text("W1")
+    previous = "W2-original" if alerts else "W1"
+    (state / "paper-enabled.json").write_text(previous)
     if case == "stopped":
         (state / "KILL_SWITCH").touch()
     for directory in (old, new):
@@ -36,14 +52,18 @@ if [[ $1 == enable-paper ]]; then
     echo W2 > "$STATE/paper-enabled.json"
     if [[ $CASE == arming ]]; then exit 1; fi
 fi
-echo 'Paper enabled=True'
+if [[ $CASE == exposure ]]; then exit 1; fi
+echo 'W2 checked 13554 active tradable US equities. Paper enabled=True'
 """)
     subprocess.run(
         ["bash", str(old / "scripts/ops/install_lab.sh"), "--render", str(units)],
         check=True,
     )
-    upgrade = new / "scripts/ops/upgrade_w2.sh"
-    script = Path("scripts/ops/upgrade_w2.sh").read_text()
+    filename = (
+        "scripts/ops/upgrade_w2_alerts.sh" if alerts else "scripts/ops/upgrade_w2.sh"
+    )
+    upgrade = new / filename
+    script = Path(filename).read_text()
     script = script.replace("/root/", str(tmp_path) + "/").replace(
         "/etc/systemd/system", str(units)
     )
@@ -57,7 +77,20 @@ echo 'Paper enabled=True'
     for name, body in {
         "git": 'if [[ $1 == -C ]]; then cd "$2"; shift 2; fi; if [[ $1 == rev-parse ]]; then echo "${PWD##*-}"; fi',
         "tailscale": "echo 100.64.0.1",
-        "date": "if [[ $CASE == session ]]; then echo 10; else echo 20; fi",
+        "date": """
+if [[ $1 == +%H ]]; then
+    if [[ $CASE == session ]]; then echo 10; else echo 20; fi
+else
+    [[ $TZ == America/New_York && $1 == +%H%M ]] || exit 1
+    case "$CASE" in
+        session) echo 0900 ;;
+        before_exit) echo 1214 ;;
+        at_exit) echo 1215 ;;
+        early) echo 0859 ;;
+        *) echo 1235 ;;
+    esac
+fi
+""",
         "systemd-analyze": "exit 0",
         "systemctl": """
 echo "$@" >> "$STATE/actions"
@@ -81,17 +114,24 @@ echo '{"cohort":"W2","max_slots":10,"max_attempts":30}'""",
     result = subprocess.run(
         ["bash", str(upgrade)], env=env, capture_output=True, text=True, check=False
     )
-    ok = case == "success"
+    ok = case in ("success", "at_exit", "early")
     assert result.returncode == (0 if ok else 1), (result.stdout, result.stderr)
     assert (state / "release").read_text().strip() == str(new if ok else old)
-    assert (state / "paper-enabled.json").read_text().strip() == ("W2" if ok else "W1")
-    assert (state / "paper/ledger.json").read_text() == "unchanged"
+    assert (state / "paper-enabled.json").read_text().strip() == (
+        "W2" if ok else previous
+    )
+    assert journal.read_text() == "unchanged"
     for service in ("board", "scan", "run", "queue", "capture", "settle"):
-        expected = new if ok and service in ("board", "scan", "run") else old
+        changed = ("run",) if alerts else ("board", "scan", "run")
+        expected = new if ok and service in changed else old
         assert str(expected) in (units / f"trader-lab-{service}.service").read_text()
-    if case in ("session", "stopped"):
+    if alerts and case in ("busy", "exposure"):
+        assert "stop trader-lab-run.timer" not in (state / "actions").read_text()
+    elif case in ("session", "stopped", "before_exit"):
         assert not (state / "actions").exists()
     else:
         actions = (state / "actions").read_text()
         assert "start trader-lab-run.timer" in actions
-        assert ("start --no-block trader-lab-run.service" in actions) == ok
+        assert ("start --no-block trader-lab-run.service" in actions) == (
+            ok and not alerts
+        )

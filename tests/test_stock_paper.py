@@ -527,3 +527,84 @@ def test_retry_upgrade_checks_for_orders_even_after_rollback(tmp_path, monkeypat
     with pytest.raises(ValueError, match="orders today"):
         stock_paper.check(api, {"cohort": "W2"}, True)
     assert json.loads(stock_paper.ARM.read_text()) == {"cohort": "W1"}
+
+
+@pytest.mark.parametrize(
+    ("symbol", "qty", "entry", "exit_price", "expected"),
+    [
+        ("GOOGL", 3, "272.676667", "275.99", "+$9.94 (+1.22%)"),
+        ("SOXX", 5, "145.13", "144.776", "-$1.77 (-0.24%)"),
+        ("FLAT", 1, "20", "20", "$0.00 (0.00%)"),
+        ("ROUND", 1, "20", "19.99999", "$0.00 (0.00%)"),
+    ],
+)
+def test_trade_message(symbol, qty, entry, exit_price, expected):
+    buy = {
+        "side": "buy",
+        "symbol": symbol,
+        "filled": qty,
+        "price": entry,
+        "sent": NOW.isoformat(),
+        "status": "canceled" if symbol == "SOXX" else "filled",
+    }
+    sell = {
+        "side": "sell",
+        "symbol": symbol,
+        "filled": qty,
+        "price": exit_price,
+        "status": "filled",
+    }
+    orders = [
+        {**buy, "symbol": "OTHER"},
+        buy,
+        {**sell, "symbol": "OTHER", "price": "10"},
+        sell,
+    ]
+    assert stock_paper.trade_message(orders, buy, "buy") == "buy"
+    message = stock_paper.trade_message(orders, sell, "sell")
+    assert message.startswith(f"W2 Paper {symbol} closed | P&L {expected}\n")
+    assert f"{qty} share" in message and "Before fees" in message
+
+
+def test_ntfy_split_exit_restart(tmp_path, monkeypatch):
+    api = PortfolioPaper()
+    folder = tmp_path / "paper-w2"
+    engine = api.start(folder)
+    engine.tick(PICK)
+    api.complete(qty=5, price="100", status="canceled")
+    api.armed = False
+    assert engine.tick() == "closing"
+    api.complete(qty=2, price="99", status="partially_filled")
+    assert engine.tick() == "working sell"
+    api.complete(qty=2, price="99", status="canceled")
+
+    # Restart with 2 shares sold and 3 still held. The final exit gains $6,
+    # and the earlier sale lost $2. Report the combined trade exactly once.
+    monkeypatch.setattr(stock_paper, "STATE", tmp_path)
+    monkeypatch.setattr(stock_paper, "allowed", lambda signature: False)
+    monkeypatch.setattr(stock_paper, "latest_picks", list)
+    monkeypatch.setattr(
+        stock_paper,
+        "Engine",
+        lambda *args, **kw: Engine(*args, clock=lambda: api.at, **kw),
+    )
+    monkeypatch.setattr(
+        stock_paper.time, "sleep", lambda seconds: api.complete(price="102")
+    )
+    messages = []
+
+    class Deliveries:
+        def submit(self, fn, root, code, message):
+            assert fn is stock_paper.notify and root == tmp_path
+            messages.append((code, message))
+
+    stock_paper.run(api, {}, Deliveries())
+    stock_paper.run(api, {}, Deliveries())
+    assert len(messages) == 3
+    assert "sell canceled" in messages[0][1] and "sell new" in messages[1][1]
+    assert all("P&L" not in msg for _, msg in messages[:-1])
+    assert messages[-1][0].endswith("_sell_filled_3")
+    assert messages[-1][1] == (
+        "W2 Paper WIDE closed | P&L +$4.00 (+0.80%)\n"
+        "5 shares | Avg buy $100.0000 | Avg sell $100.8000 | Before fees"
+    )

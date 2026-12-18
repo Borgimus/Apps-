@@ -3,6 +3,8 @@
 **Planning baseline • December 18, 2026 • Eastern time • No activation authorized**
 
 Start with the [data handoff](data_handoff.md) and its [blank session manifest](session_manifest.template.json).
+Before the foundation stage, read the [schedule review](schedule_review.md) and record
+the owner's decision on each item.
 Use the four stages below to answer two questions first. Can the system identify
 short opportunities independently of its long filter? Can a simulated $2,000
 account sustain the approach after costs and restrictions?

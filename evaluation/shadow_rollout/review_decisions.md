@@ -34,12 +34,16 @@ attempt terminated without a fill. Keep amounts and receipt digests private.
 - Dec 18. The broker snapshot confirmed flatness that same day after the W2
   session. Preserve that first receipt. Neither date supports a full market
   replay.
-- Timing. W2 submits a scheduled exit on the first eligible poll at or after
-  the 30-minute holding period. The original counter measures submissions
-  beyond exactly 1,800 seconds. Inspect elapsed seconds to the first sell
-  request per position and report retries separately before judging latency.
+- Timing reviewed Dec 18. The operator measured entry intent to first exit
+  intent from the sealed revisions. Both distributions were consistent with
+  a three-second sleep plus processing time in the [runner](../../scripts/stock_paper.py).
+  The [engine](../../app/stock_paper/engine.py) checks the 30-minute threshold
+  at each poll. The over-threshold counter alone is expected. The diagnostic
+  reported no retry legs. Keep the current polling interval. These timestamps
+  cannot establish broker acknowledgment, fill latency or slippage.
 
-The operator reviews timing and any existing historical close evidence by
-Dec 23. The owner can accept the execution-only handoff with the exclusion
-documented. No full-day qualification, deployment or spending decision has
-been made. Keep the original sealed receipts unchanged.
+The technical review of the execution-only handoff is complete. Recommend
+owner acceptance with the Dec 17 exclusion. The remaining transition decision
+is owner sign-off, targeted by Dec 23. Keep any separate evidence of historical
+closeout private. No full-day qualification, deployment or spending decision
+has been made. Keep the original sealed receipts unchanged.

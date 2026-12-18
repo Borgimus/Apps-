@@ -125,7 +125,7 @@ receipts and replay from the last verified checkpoint without duplicate fills.
 | W2 executions checked against broker | Both order sets reconciled per receipts. See [W2-H1](review_decisions.md#w2-h1) for the limits of this check. |
 | Historical short and option replay | Insufficient evidence from W2 alone |
 | New observation capture, isolation and load test | Pending |
-| Next action | Review actual exit timing and the scope of historical close evidence before owner sign-off |
+| Next action | Owner sign-off on the execution-only scope and Dec 17 exclusion. Timing review complete. |
 
 The receiving implementer records the source revision, accepted dates, supported
 scope, outstanding gaps and owner decision in a private receipt. A hold preserves

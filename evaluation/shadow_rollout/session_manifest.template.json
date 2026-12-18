@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "state": "template",
+  "session_date_et": null,
+  "session_type": null,
+  "revision": null,
+  "supersedes_sha256": null,
+  "captured_at_utc": null,
+  "source_commits": {"runner": null, "scanner": null, "exporter": null, "simulator": null},
+  "feeds": [],
+  "strategy_versions": {},
+  "components": [
+    {"file": "w2-orders.jsonl", "status": "pending", "rows": null, "bytes": null, "sha256": null},
+    {"file": "broker-reconciliation.json", "status": "pending", "rows": null, "bytes": null, "sha256": null},
+    {"file": "sweeps.jsonl", "status": "pending", "rows": null, "bytes": null, "sha256": null},
+    {"file": "coverage.json", "status": "pending", "rows": null, "bytes": null, "sha256": null},
+    {"file": "health.json", "status": "pending", "rows": null, "bytes": null, "sha256": null}
+  ],
+  "w2": {
+    "attempts": null, "zero_fill_attempts": null, "completed_trades": null,
+    "open_positions": null, "working_orders": null, "reserved_slots": null,
+    "recomputed_pnl_usd": null, "ledger_pnl_usd": null, "difference_usd": null
+  },
+  "verification": {
+    "redaction_passed": null, "digests_passed": null, "broker_matched": null,
+    "repeat_import_unchanged": null, "restore_passed": null,
+    "market_replay_supported": null, "execution_replay_supported": null
+  },
+  "exceptions": [],
+  "review": {"decision": "pending", "reviewer_role": null, "reviewed_at_utc": null, "next_action": null}
+}

@@ -8,6 +8,7 @@ import os
 import subprocess
 import time
 from concurrent.futures import ThreadPoolExecutor
+from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 import httpx
@@ -165,8 +166,36 @@ def latest_picks():
     return []
 
 
+def trade_message(orders, item, message):
+    """Replace only the final exit alert. W2 allows one entry per symbol per day."""
+    if item["side"] != "sell" or item["status"] not in FINAL or not item["filled"]:
+        return message
+    symbol = item["symbol"]
+    trade = [o for o in orders if o["symbol"] == symbol]
+    result = ledger(trade)
+    if result["slots"]:
+        return message
+
+    # Use cumulative broker fills once per order, including canceled partials.
+    qty = trade[0]["filled"]
+    entry = Decimal(trade[0]["price"])
+    cost = entry * qty
+    pnl = Decimal(result["realized"])
+    exit_price = (cost + pnl) / qty
+    cents = pnl.quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    dollars = f"{'+' if cents > 0 else '-' if cents < 0 else ''}${abs(cents):.2f}"
+    change = (100 * pnl / cost).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP)
+    percent = f"{change:+.2f}%" if change else "0.00%"
+    return (
+        f"W2 Paper {symbol} closed | P&L {dollars} ({percent})\n"
+        f"{qty} {'share' if qty == 1 else 'shares'} | Avg buy ${entry:.4f} | "
+        f"Avg sell ${exit_price:.4f} | Before fees"
+    )
+
+
 def run(api, signature, deliveries):
     def alert(item, message):
+        message = trade_message(engine.orders, item, message)
         print(message, flush=True)
         cid = item["client_order_id"].replace("-", "_")
         code = f"{cid}_{item['status']}_{item['filled']}"

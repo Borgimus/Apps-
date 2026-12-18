@@ -29,9 +29,12 @@ fi
 clean "$old" || fail 'original W2 checkout changed'
 [[ ! -e "$state/KILL_SWITCH" && ! -e "$old/KILL_SWITCH" && ! -e "$root/KILL_SWITCH" ]] || fail 'paper stop active'
 between_sessions() {
-    local hour
-    hour=$(TZ=America/New_York date +%H)
-    (( 10#$hour >= 16 || 10#$hour < 9 )) || fail 'run after 4 PM or before 9 AM Eastern'
+    # W2 stops entries at 11:45 and requests all remaining exits at 12:15.
+    # The flat-account and idle-runner checks below still have to pass.
+    local hhmm
+    hhmm=$(TZ=America/New_York date +%H%M)
+    [[ $hhmm =~ ^[0-9]{4}$ ]] || fail 'invalid Eastern clock'
+    (( 10#$hhmm >= 1215 || 10#$hhmm < 900 )) || fail 'run from 12:15 PM until before 9 AM Eastern'
 }
 between_sessions
 systemctl is-active --quiet "$timer" || fail 'paper timer disabled'

@@ -9,16 +9,25 @@ import pytest
 
 
 @pytest.mark.parametrize(
-    "case", ["success", "busy", "dashboard", "arming", "stopped", "session"]
+    ("alerts", "case"),
+    [
+        (alerts, case)
+        for alerts in (False, True)
+        for case in ("success", "busy", "arming", "stopped", "session")
+    ]
+    + [
+        (False, "dashboard"),
+        (True, "exposure"),
+        (True, "before_exit"),
+        (True, "at_exit"),
+        (True, "early"),
+    ],
 )
-@pytest.mark.parametrize("alerts", [False, True])
 def test_upgrade(tmp_path, case, alerts):
     state = tmp_path / "trader-lab"
     old = tmp_path / "trader-lab-34cf006742abfb8057126af19ce244f8b8e0009d"
     if alerts:
         old = tmp_path / "trader-lab-bac1918cc29bb10345ea6067308c65941f9464aa"
-        if case == "dashboard":
-            case = "exposure"
     new = tmp_path / ("trader-lab-" + "f" * 40)
     units = tmp_path / "units"
     commands = tmp_path / "bin"
@@ -68,7 +77,20 @@ echo 'W2 checked 13554 active tradable US equities. Paper enabled=True'
     for name, body in {
         "git": 'if [[ $1 == -C ]]; then cd "$2"; shift 2; fi; if [[ $1 == rev-parse ]]; then echo "${PWD##*-}"; fi',
         "tailscale": "echo 100.64.0.1",
-        "date": "if [[ $CASE == session ]]; then echo 10; else echo 20; fi",
+        "date": """
+if [[ $1 == +%H ]]; then
+    if [[ $CASE == session ]]; then echo 10; else echo 20; fi
+else
+    [[ $TZ == America/New_York && $1 == +%H%M ]] || exit 1
+    case "$CASE" in
+        session) echo 0900 ;;
+        before_exit) echo 1214 ;;
+        at_exit) echo 1215 ;;
+        early) echo 0859 ;;
+        *) echo 1235 ;;
+    esac
+fi
+""",
         "systemd-analyze": "exit 0",
         "systemctl": """
 echo "$@" >> "$STATE/actions"
@@ -92,7 +114,7 @@ echo '{"cohort":"W2","max_slots":10,"max_attempts":30}'""",
     result = subprocess.run(
         ["bash", str(upgrade)], env=env, capture_output=True, text=True, check=False
     )
-    ok = case == "success"
+    ok = case in ("success", "at_exit", "early")
     assert result.returncode == (0 if ok else 1), (result.stdout, result.stderr)
     assert (state / "release").read_text().strip() == str(new if ok else old)
     assert (state / "paper-enabled.json").read_text().strip() == (
@@ -105,7 +127,7 @@ echo '{"cohort":"W2","max_slots":10,"max_attempts":30}'""",
         assert str(expected) in (units / f"trader-lab-{service}.service").read_text()
     if alerts and case in ("busy", "exposure"):
         assert "stop trader-lab-run.timer" not in (state / "actions").read_text()
-    elif case in ("session", "stopped"):
+    elif case in ("session", "stopped", "before_exit"):
         assert not (state / "actions").exists()
     else:
         actions = (state / "actions").read_text()

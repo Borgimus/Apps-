@@ -1,0 +1,7 @@
+stage,start_et,review_et,next_step,core_books,minimum_new_full_sessions,decision,verified_sessions,evidence_ref,reviewer,decision_date_et,next_action
+Handoff,2026-12-18,2026-12-23,Foundation,1,,PENDING,,,,,Reconcile and restore the two W2 baseline sessions
+Foundation,2026-12-28,2026-12-31,Phase 1,1,,PENDING,,,,,Rehearse capture and isolation with 22 ledger slots
+Phase 1,2027-01-04,2027-01-08,Phase 2,7,5,PENDING,,,,,Check direction and fractional execution records
+Phase 2,2027-01-11,2027-01-15,Phase 3,10,5,PENDING,,,,,Check cash and margin limits under adverse conditions
+Phase 3,2027-01-19,2027-02-01,Phase 4,18,10,PENDING,,,,,Verify SIP and OPRA separately before options
+Phase 4,2027-02-02,2027-03-02,Owner review,20,20,PENDING,,,,,Review matched sessions and withhold unsupported conclusions

@@ -1,66 +1,58 @@
 # W2 through W21 implementation schedule
 
-**Planning baseline • December 18, 2026 • Eastern time • No activation authorized**
+**Revised December 18, 2026 · Eastern time · Research and paper only**
 
-Start with the [data handoff](data_handoff.md) and its [blank session manifest](session_manifest.template.json).
-Before the foundation stage, read the [schedule review](schedule_review.md) and record
-the owner's decision on each item.
-Use the four stages below to answer two questions first. Can the system identify
-short opportunities independently of its long filter? Can a simulated $2,000
-account sustain the approach after costs and restrictions?
+Start with the [handoff](data_handoff.md), [review](schedule_review.md) and
+[owner decisions](review_decisions.md). Record evidence in the [decision log](phase_reviews.csv).
+Only the existing W2 runner may send paper orders. New books run offline on
+captured observations. No service, account, purchase or strategy activation
+is authorized by a date or by completing this document.
 
-## Milestones and decisions
+## Operational checkpoints
 
-Dates are earliest targets assuming the preceding evidence is accepted. The
-implementer builds and tests. The operator validates the VPS. The owner reviews
-each transition. A reminder requests review only. An incomplete milestone moves
-the dependent work to the next available full session after sign-off.
-
-| Stage and target | Work and evidence due | Review date | Core books after activation |
-|---|---|---|---:|
-| Handoff · Dec 18–23, 2026 | Map sources, build read-only export, restore two session bundles, distinguish execution evidence from unavailable replay data | Dec 23 | 1 |
-| Foundation · Dec 28–31 | Build shared capture, isolated simulation, private storage, comparison report and Phase 1 rules. Rehearse failure and rollback with synthetic data. | Dec 31 | 1 |
-| 1 · Jan 4–8, 2027 | Add W11–W16. Observe five qualifying sessions. Compare directions and fractional versus whole-share access. Prepare Phase 2 offline. | Jan 8 | 7 |
-| 2 · Jan 11–15 | Add W17–W19. Observe five qualifying sessions. Verify simulated capital restrictions and adverse moves. Prepare Phase 3 offline. | Jan 15 | 10 |
-| 3 · Jan 19–Feb 1 | Add W3–W10. Observe ten qualifying sessions. Compare one rule change at a time. Test options plumbing with fixtures and check entitlements. | Feb 1 | 18 |
-| 4 · Feb 2–Mar 2 | Add W20–W21 only after the data gate. Target 20 matched, full sessions for the options pilot and paired feed comparison. | Mar 2 | 20 |
-
-The core count includes the existing W2 paper book. W2-IEX and W2-SIP are
-additional diagnostic controls. Budget for **22 records at peak** across one
-paper book, 19 strategy shadows and two diagnostic shadows. No additional
-broker orders. W2-IEX can begin with the foundation. W2-SIP starts only with
-verified real-time SIP access. If SIP is available before OPRA the feed study
-can proceed independently on equities. Count its 20 matched sessions separately.
+| Earliest window | Work | Review |
+|---|---|---|
+| Dec 18–23, 2026 | Restore both W2 journals, verify against private broker history and repeat import. | Dec 23 |
+| Dec 28–Jan 8, 2027 | Check VPS headroom, capture before filtering, build isolated replay and W2-IEX control, preregister and screen historical proxies. | Jan 8 |
+| Jan 11–15 | Five qualifying sessions of feasibility work. W11 borrow observations, W15–W19 capital constraints, W2-IEX. | Jan 15 |
+| Jan 19–22 | Independent W2 review after 20 qualifying full days. Allow time for data repair or hold. | Jan 19 alert, Jan 22 decision target |
+| Jan 25–Feb 5 | Ten additional qualifying sessions for approved survivors and forward-only questions, including W12–W14 where justified. | Feb 5 |
+| Feb 8–Mar 8 | Conditional W20 and W21 pilot. Require 20 matched full sessions for each options or feed comparison. | Mar 8 |
+| From Mar 9 | Extended validation, staggered by registered endpoint. | Evidence driven |
 
 The [NYSE calendar](https://www.nyse.com/trade/hours-calendars) excludes Dec 25,
-Jan 1, Jan 18 and Feb 15 from these windows. Dec 24 is a shortened session.
-Keep it for operational checks only. Recheck the broker calendar for exceptions.
-If both reported Dec 17–18 runs qualify, W2 can reach its own 20th full session
-on Jan 19. Missing, early-close and partial days never accelerate a review.
-A complete day with no qualifying trade still counts for operational coverage.
+Jan 1, Jan 18 and Feb 15. Use Dec 24 only for operational checks. Verify the
+broker calendar. Jan 19 is W2's earliest 20th full session if both baseline days
+and every subsequent full session qualify. Check W2 independently even if
+infrastructure slips. The owner must accept both tracks before expansion.
+A missed gate defers dependent work to the next full session after sign-off.
 
-## Work sequence and acceptance
+## Work sequence
 
-### Handoff and foundation
+1. Reconcile W2 without changing it. Distinguish available execution evidence
+   from missing quote paths. Resolve the two [open checks](review_decisions.md).
+2. During market hours collect both directions before filtering. Record arrival
+   times, effective eligibility, quotes, sizes, benchmark and exit paths. Keep
+   one bounded stream per feed. Verify clocks, logging, resource limits and
+   credential isolation. No new broad scan competes with W2.
+3. After 12:15 ET, once W2 is reconciled flat and the capture is sealed, run a
+   single credential-free worker. Avoid the research queue or use another
+   authorized host. Replay strictly in observation order with latency, never
+   using future observations. Pause on missing inputs. Prove deterministic
+   restart after a split exit and rehearse delays, HTTP 403/429 and disk pressure.
+4. Freeze the control and each test before viewing outcomes. Screen W3, W4,
+   W6–W8, W10, W11 and W14 offline where inputs allow. The existing
+   [protocol](../hypotheses/protocol.md) uses five-minute bars and a fixed
+   panel. Label approximations explicitly. Require a new short-aware protocol,
+   timestamped membership and sector mappings for relevant tests. A proxy
+   cannot verify W2 minute quotes, broad turnover rank, fills or borrow.
+   Missing coverage blocks a conclusion. W5 and W9 need executable exit paths.
+5. Carry only approved survivors and questions requiring new data into forward
+   work. Feasibility observations cannot double as validation. Retain 22 as
+   the synthetic stress ceiling including two controls. No default 22-book
+   activation. W2-SIP may start separately on verified access.
 
-- **Dec 18–21 • Implementation.** Inventory the pinned builds and freeze the
-  W2 reference. Prepare a private staging directory and an offline exporter with
-  synthetic fixtures for zero fills, partial executions, retries and stale data.
-- **Dec 22–23 • Operations.** Restore the Dec 17 and Dec 18 execution bundles
-  into a clean store. Require cent-level reconciliation, explicit broker check,
-  no duplicate rows on re-import and a recorded disposition for every gap.
-  Keep unsupported historical signal replays excluded.
-- **Dec 28–29 • Implementation.** Design one shared scan per feed, pre-filter
-  long and short capture, one worker and independent ledgers. Add market,
-  sector and SPY/QQQ controls. Record usable observations and missed ones.
-  Build W2-IEX from the pinned W2 rules using the same simulator as the shadows.
-- **Dec 30–31 • Verification.** Freeze the first six shadow rules. Replay a
-  full synthetic session and twice its peak event rate with all 22 ledger
-  slots allocated. Drill a restart during a split exit, delayed data, HTTP 403
-  and 429, disk pressure and a failed worker. Review W2 service timing against
-  the baseline. If the build needs more time, delay Phase 1.
-
-### Strategy register
+## Strategy register
 
 These are design hypotheses. Before the first run, commit each exact rule,
 eligibility filters, inputs, thresholds, version, costs, comparison, exclusions,
@@ -95,7 +87,7 @@ portfolios. A longer hold consumes a slot. Never assume the same later trade
 could be opened in a full book. Each shadow has its own running balance, cash,
 restricted funds, marks, order history and position limits.
 
-### Proposed simulation rules
+## Proposed simulation rules
 
 - Leave W2 as deployed. Its $10,000 maximum combined entry cost is a sizing
   ceiling. Obtain actual starting equity before reporting an account return.
@@ -109,25 +101,29 @@ restricted funds, marks, order history and position limits.
   Reject missing eligibility, insufficient buying power or unavailable borrow.
   Model maintenance and intraday equity checks, lost leverage eligibility below
   the applicable threshold, fees and short-cover risk. Include an unleveraged
-  cash comparator with settlement constraints. No fractional shorts.
+  cash comparator that tracks settled cash and settlement dates separately
+  from 1x margin. No fractional shorts. Below $2,000 disable new leverage
+  and shorts. At or above it allow only the lesser of account permissions,
+  instrument limits, dynamic buying power, modeled risk and the book ceiling.
+  Verify actual paper and live rules separately. Charge modeled borrow costs.
+  Test threshold crossings, pending orders and forced reductions. Report
+  attempts blocked by each reason and idle capacity. No fixed 4x assumption.
 - Prefer the first eligible quote after modeled latency. Use ask to buy or
   cover, bid to sell or short, with limit, size, partial-fill and cancellation
   rules. Record spread, slippage and fees once. Missing quotes remain unresolved.
   Count unpaid, requested or failed observations separately from fills.
 
-## Release gates
+## Operational acceptance
 
-These are proposed operating targets for the 1 vCPU, 1 GB VPS. Measure them
-before activation. They are separate from any investment decision.
-
-| Review | Evidence needed to proceed |
-|---|---|
-| Every transition | Dated data receipt and release hashes. No lost or duplicate fills, unowned orders, shadow access to broker credentials, unexplained P&L differences, or W2 exits delayed by the research worker. Demonstrated independent shutdown and restore. |
-| Foundation to 1 | Accepted private handoff and replay, tested Phase 1 rules, pre-filter observations including declining names, clean 22-book stress run and no changes to W2 decisions on the same replay. |
-| 1 to 2 | Five full qualifying sessions. Reconcile long, short and fractional journals. Test a partial cover and unavailable borrow. Show rejected signals by reason and usable direction coverage. |
-| 2 to 3 | Five additional full qualifying sessions. Verify $2,000 ledgers, the below-threshold case, restricted instruments, margin deficits and no use of future data. |
-| 3 to 4 | Ten additional full qualifying sessions. Verify both real-time SIP and OPRA separately with the intended keys and permissions. Validate stock and option quote age, sizes, Greeks, spreads, whole contracts, expiration handling and premium limits. Require separate owner approval for any purchase. |
-| Final review | At least 20 matched full sessions for each comparison being reported. Include fees, fill sensitivity, exposure, drawdown and missing coverage. Keep collecting if directions or market conditions are underrepresented. No automatic promotion. |
+Require dated receipts, source hashes, independent shutdown and restore,
+zero unexplained differences, duplicates, unowned orders or delayed W2 exits.
+During foundation, test twice the peak capture rate with simultaneous exits
+and a separate 22-ledger offline replay. Require identical W2 decisions on
+matched inputs. Rehearse unavailable borrow, partial covers, fractional
+rejections and capital restrictions before feasibility sign-off. Before
+options require separate real-time SIP and OPRA checks, quote age, size,
+Greeks, whole contracts, spreads, expiration and premium tests. A failed
+feed cannot delay an independent eligible equity test.
 
 Proposed resource limits for the first rehearsal are **128 MiB** maximum
 shadow-worker RAM, **20% of one CPU** and **2 GiB** disk reserve. Start with a
@@ -136,8 +132,9 @@ reserve is breached, data backs up past its validity window, or W2 health
 deteriorates. Track scan duration, submit and exit lag, API utilization,
 peak RAM, archive growth and restart counts. Require no OOM events or W2
 throttling attributable to shadows and at most 10% additional p95 scan time
-on matched replays. If headroom is inadequate, move additional books to
-post-session replay or reduce the active batch. Do not expand the VPS by default.
+on matched replays. Measure on the current VPS
+and after any approved resize. Move replay off-host or reduce the batch
+if necessary. Keep capture disabled if the host cannot protect W2.
 
 A qualifying session needs a full exchange day, complete status reporting,
 a valid observation log for all decisions under review, explainable skips,
@@ -145,7 +142,27 @@ no unresolved positions, and matching end balances. A failed or incomplete
 session remains logged with its reason and does not count toward that gate.
 One source outage should not invalidate unrelated books.
 
+## Performance evidence
+
+Use the existing stage-one historical gates including at least five years,
+100 candidate days, t ≥ 3, temporal stability and cost stress. Separately
+register one primary comparison per strategy and the full family before
+testing. Use Holm correction at familywise 5% across all registered primary
+comparisons. Retain untested family members as p=1. No optional stopping.
+
+Before validation, estimate variability of paired daily net returns on a
+disjoint calibration sample, accounting for serial dependence. Freeze a
+minimum worthwhile net effect in basis points, 80% power target and the
+required sample from a block-resampling power study at conservative 0.05
+divided by family size. Record inputs, seed, endpoint and exclusion rules.
+Two days of W2 cannot calibrate this. Require the larger of the registered
+sample and 60 new valid sessions, plus at least 100 eligible signals. Mark
+insufficient samples inconclusive. The March review is operational only.
+
 ## Feed test and reporting
+
+- Every execution report compares two simulations. Alpaca paper uses its
+  own fill model. The shadow estimates fills from observed IEX quotes.
 
 - W2 remains on IEX. Keep W2-IEX and W2-SIP identical in simulator version,
   starting equity, clock, universe, sizing and fill assumptions. Vary only the

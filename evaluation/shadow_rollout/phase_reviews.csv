@@ -1,7 +1,8 @@
 stage,start_et,review_et,next_step,core_books,minimum_new_full_sessions,decision,verified_sessions,evidence_ref,reviewer,decision_date_et,next_action
-Handoff,2026-12-18,2026-12-23,Foundation,1,,PENDING,,,,,Reconcile and restore the two W2 baseline sessions
-Foundation,2026-12-28,2026-12-31,Phase 1,1,,PENDING,,,,,Rehearse capture and isolation with 22 ledger slots
-Phase 1,2027-01-04,2027-01-08,Phase 2,7,5,PENDING,,,,,Check direction and fractional execution records
-Phase 2,2027-01-11,2027-01-15,Phase 3,10,5,PENDING,,,,,Check cash and margin limits under adverse conditions
-Phase 3,2027-01-19,2027-02-01,Phase 4,18,10,PENDING,,,,,Verify SIP and OPRA separately before options
-Phase 4,2027-02-02,2027-03-02,Owner review,20,20,PENDING,,,,,Review matched sessions and withhold unsupported conclusions
+Handoff,2026-12-18,2026-12-23,Foundation,1,,PENDING,,,,,Reconcile both W2 bundles and independently repeat the restore
+Foundation,2026-12-28,2027-01-08,Feasibility,1,,PENDING,,,,,Verify isolation and resource budget and register proxy screens
+Feasibility,2027-01-11,2027-01-15,W2 checkpoint,up to 7,5,PENDING,,,,,Audit short eligibility and five capital models
+W2 checkpoint,2027-01-19,2027-01-22,Selected variants,up to 7,,PENDING,,,,,Review 20 total qualifying W2 sessions independently of feasibility
+Selected variants,2027-01-25,2027-02-05,Conditional options,up to 18,10,PENDING,,,,,Review survivors and separate SIP and OPRA tests
+Conditional options,2027-02-08,2027-03-08,Extended validation,up to 20,20,PENDING,,,,,Review each matched comparison separately and record missing coverage
+Extended validation,2027-03-09,,Owner review,selected only,,PENDING,,,,,Use each registered endpoint with at least 60 new sessions and 100 qualifying signals

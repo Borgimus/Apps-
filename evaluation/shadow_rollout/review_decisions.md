@@ -15,16 +15,31 @@ tracks evidence separately. No gate has passed by accepting the plan.
 | 7. Slack | Reserve Jan 19–22 for review. Every incomplete session moves the dependent gate. Count 20 full sessions in Feb 8–Mar 8 including both endpoints and excluding Feb 15. |
 | 8. Execution, data and exceptions | Label Alpaca paper and IEX replay as two simulations. One [Algo Trader Plus plan](https://docs.alpaca.markets/us/docs/about-market-data-api) lists both consolidated US equities and OPRA. Verify entitlements separately and count any cost once. Prior options cohorts include disputed evidence. Require both W2 review and a new options thesis. |
 
-## Open reconciliation tasks
+## W2-H1
 
-The VPS operator owns both checks. On Dec 23 retry unresolved items and record a
-new date privately if evidence remains missing. The reviewer compares receipts
-against the original daily totals privately and records a disposition.
+**December 18, 2026 · Execution reconciliation passed · Transition on HOLD**
 
-- Dec 17. Confirm the canceled partial purchase and matching sale against final
-  broker quantities. A canceled remainder does not erase an execution.
-- Dec 18. Identify the unmatched attempt from its terminal broker status.
-  Do not infer a rejection from the absence of a completed trade.
+Codex reviewed the operator's private revision 1 receipts from exporter
+`5e083c62dea8ca481909067c6f701d15045272de` against the earlier session
+reports. The private bundles remain on the VPS. Both receipts report matching
+broker orders, terminal net-zero quantities by symbol, reconciled ledger
+balances, valid digests and an unchanged second import. Both original order
+questions are resolved. The canceled partial was accounted for and the extra
+attempt terminated without a fill. Keep amounts and receipt digests private.
 
-Until reconciled, exclude the affected dates from performance and full-day counts.
-A later account snapshot cannot establish historical end positions by itself.
+- Dec 17. Accept the execution reconstruction only. The later flat check does
+  not establish the historical closing positions. Keep the date out of full
+  session counts unless separate contemporaneous evidence resolves this.
+  A fresh snapshot cannot fill the gap.
+- Dec 18. The broker snapshot confirmed flatness that same day after the W2
+  session. Preserve that first receipt. Neither date supports a full market
+  replay.
+- Timing. W2 submits a scheduled exit on the first eligible poll at or after
+  the 30-minute holding period. The original counter measures submissions
+  beyond exactly 1,800 seconds. Inspect elapsed seconds to the first sell
+  request per position and report retries separately before judging latency.
+
+The operator reviews timing and any existing historical close evidence by
+Dec 23. The owner can accept the execution-only handoff with the exclusion
+documented. No full-day qualification, deployment or spending decision has
+been made. Keep the original sealed receipts unchanged.

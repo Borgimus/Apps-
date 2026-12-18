@@ -30,7 +30,7 @@ A missed gate defers dependent work to the next full session after sign-off.
 ## Work sequence
 
 1. Reconcile W2 without changing it. Distinguish available execution evidence
-   from missing quote paths. Resolve the two [open checks](review_decisions.md).
+   from missing quote paths. Follow the [receipt review](review_decisions.md#w2-h1).
 2. During market hours collect both directions before filtering. Record arrival
    times, effective eligibility, quotes, sizes, benchmark and exit paths. Keep
    one bounded stream per feed. Verify clocks, logging, resource limits and

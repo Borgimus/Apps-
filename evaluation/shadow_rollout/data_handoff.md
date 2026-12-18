@@ -1,6 +1,6 @@
 # W2 data handoff for the W3 through W21 research program
 
-**Prepared December 18, 2026 • Execution export implemented • VPS receipt pending**
+**Prepared December 18, 2026 • Execution export implemented • Initial receipts reviewed**
 
 Start here before building the [implementation schedule](implementation_schedule.md).
 The first deliverable is a private, reproducible session export. A second operator
@@ -118,14 +118,14 @@ receipts and replay from the last verified checkpoint without duplicate fills.
 
 ## 5. Sign-off and next action
 
-| Field | Initial state |
+| Field | Review status |
 |---|---|
 | Handoff specification | Revised sequence accepted |
-| Source bundle received and restored | Pending |
-| W2 executions checked against broker | Pending |
+| Private restore | Both baseline receipts report verified digests and unchanged repeat imports on the VPS |
+| W2 executions checked against broker | Both order sets reconciled per receipts. See [W2-H1](review_decisions.md#w2-h1) for the limits of this check. |
 | Historical short and option replay | Insufficient evidence from W2 alone |
 | New observation capture, isolation and load test | Pending |
-| Next action | Run the [private handoff](#6-private-handoff) and review its two receipts |
+| Next action | Review actual exit timing and the scope of historical close evidence before owner sign-off |
 
 The receiving implementer records the source revision, accepted dates, supported
 scope, outstanding gaps and owner decision in a private receipt. A hold preserves

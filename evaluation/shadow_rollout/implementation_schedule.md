@@ -132,9 +132,15 @@ reserve is breached, data backs up past its validity window, or W2 health
 deteriorates. Track scan duration, submit and exit lag, API utilization,
 peak RAM, archive growth and restart counts. Require no OOM events or W2
 throttling attributable to shadows and at most 10% additional p95 scan time
-on matched replays. Measure on the current VPS
-and after any approved resize. Move replay off-host or reduce the batch
-if necessary. Keep capture disabled if the host cannot protect W2.
+on matched replays. Keep the existing 1 GB VPS. No resize is scheduled or
+required for the rollout. Reduce batches or move replay off-host if necessary.
+Keep additional capture disabled if the host cannot protect W2.
+
+Before reconsidering capacity, correlate kernel memory events or sustained
+host memory pressure with service peaks, restarts and W2 timing. Check the
+affected unit's MemoryMax and memory events. A service reaching its own
+limit can fail even with available host RAM. Record the evidence and review
+the cause with the owner before proposing a paid change.
 
 A qualifying session needs a full exchange day, complete status reporting,
 a valid observation log for all decisions under review, explainable skips,

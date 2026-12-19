@@ -1,6 +1,6 @@
 # W2 data handoff for the W3 through W21 research program
 
-**Prepared December 18, 2026 • Design for review • No deployment**
+**Prepared December 18, 2026 • Execution export implemented • Initial receipts reviewed**
 
 Start here before building the [implementation schedule](implementation_schedule.md).
 The first deliverable is a private, reproducible session export. A second operator
@@ -58,9 +58,9 @@ research protocols, legacy observer and stop switches. Do not rewrite their hist
 5. **Owner** receives a redacted acceptance receipt with session ID, bundle
    digest, counts, P&L difference, gaps, replay scope and reviewer decision.
    Keep evidence and backups private. Share only explicitly approved aggregates.
-   The handoff branch contains specification and templates only.
+   The repository contains no private session files.
 
-Proposed private layout is `shadow/session/YYYY-MM-DD/<revision>/`. Store a
+The private layout is `/root/trader-w2-evidence/YYYY-MM-DD/<revision>/`. Store a
 manifest and separate files for W2 orders, broker reconciliation, sweep
 summaries, source coverage and service health. Add a local market-event archive
 and per-book simulation results when available. Write component files first,
@@ -109,7 +109,7 @@ rolling buffer for broad observations and retain the exact inputs and exit
 paths needed to reproduce accepted decisions. If a drop prevents reconstruction,
 mark coverage incomplete. The collector must never delay a W2 order or exit.
 
-Run one isolated simulation worker. Keep its state separate from W2. A private
+After 12:15 ET and verified W2 closeout, run one isolated offline simulation worker. Keep its state separate from W2. A private
 SQLite database can store journals and checkpoints. Archive larger observations
 in compressed, date-partitioned files. Size retention from measured bytes per
 session and free space. A full queue, stale feed, disk pressure or worker crash
@@ -118,15 +118,67 @@ receipts and replay from the last verified checkpoint without duplicate fills.
 
 ## 5. Sign-off and next action
 
-| Field | Initial state |
+| Field | Review status |
 |---|---|
-| Handoff specification | Prepared for review |
-| Source bundle received and restored | Pending |
-| W2 executions checked against broker | Pending |
+| Handoff specification | Revised sequence accepted |
+| Private restore | Both baseline receipts report verified digests and unchanged repeat imports on the VPS |
+| W2 executions checked against broker | Both order sets reconciled per receipts. See [W2-H1](review_decisions.md#w2-h1) for the limits of this check. |
 | Historical short and option replay | Insufficient evidence from W2 alone |
 | New observation capture, isolation and load test | Pending |
-| Next action | Build the read-only exporter and a synthetic round-trip test before adding strategies |
+| Next action | Owner sign-off on the execution-only scope and Dec 17 exclusion. Timing review complete. |
 
 The receiving implementer records the source revision, accepted dates, supported
 scope, outstanding gaps and owner decision in a private receipt. A hold preserves
 W2. No receipt authorizes deployment, paid data, leverage or live trading.
+
+## 6. Private handoff
+
+From a clean checkout pinned to the reviewed handoff commit, run
+`bash scripts/ops/w2_handoff.sh` on the W2 VPS after 12:15 ET and before
+09:00 ET. Use the existing paper environment. The wrapper requires a 2 GiB
+disk reserve. It never installs services, changes release pointers, changes
+markers or submits orders. Keep private files on the VPS.
+
+The [reader](../../scripts/w2_paper_snapshot.py) makes four GET requests per
+uncached date to the fixed paper host. It reads the account, [orders by Eastern
+session](https://docs.alpaca.markets/us/reference/getallorders-1), current
+positions and open orders. A response at the 500-order cap is ambiguous and
+blocks export. Temporary order identifiers and an account fingerprint travel
+only through the local pipe. The original ledger remains the private mapping
+by order sequence. The [offline process](../../scripts/w2_handoff.py) runs
+with an empty environment except PATH. It also supports a local-only run
+with empty stdin. It has no trading adapter.
+
+Each date gets its own directory with revision 1, an external SHA-256 file
+and a separate aggregate receipt. Component checksums are in the sealed
+manifest. Post-seal checks live in the receipt to avoid hashing a changing
+manifest. Restore replays execution intents twice in an isolated temporary
+SQLite store. Large scans are streamed and checksum-verified. A rerun verifies
+the stored receipt and bundle without rereading the broker. To retry after
+evidence changes, inspect the first receipt, then run the same command with
+argument `2` for a linked revision of both dates. Never overwrite a conflicting
+or partial revision. Isolate it for private review. Keep the original digests
+in a separate protected location for independent verification.
+
+### Reading the receipt
+
+- A review always starts on HOLD. Each date is attempted even if the first
+  fails. The wrapper exits nonzero for exceptions, including an unavailable
+  same-day close snapshot. A cached receipt describes its original observation.
+- Check broker order agreement, zero net broker fills by symbol, zero open
+  exposure, reserved slots, P&L difference, partial cancellations, zero-fill
+  statuses and second-import changes. Require restore and digest checks.
+  Match reported totals privately. An exit sent over 30 minutes after entry
+  is a timing observation including retry legs. Review lag against actual
+  service timing. A paper order update time is distinct from a fill time.
+- A later snapshot reports current exposure only. Historical matched orders
+  can establish their own net change. Record any separate evidence for the
+  opening and closing balances or leave historical closeout unverified. Accept
+  an execution-only restore separately from qualifying a performance session.
+- Rolling records and V1 are summarized only for matching dates. Current
+  working revisions and clock/journal preflight indicators appear in the
+  private health file. Historical process metrics and exact session commits
+  stay unknown unless independently documented. A journal directory alone
+  cannot confirm retention. Fees and full quote-path replay are unavailable.
+- Only share the printed aggregate lines if approved. Never paste the raw
+  snapshot, private bundle, shell environment, service logs or trading keys.

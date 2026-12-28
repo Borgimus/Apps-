@@ -1,0 +1,1534 @@
+{
+  "protocol": "iex_equity_signal_screen_v1_2026_10_24",
+  "date": "2026-12-28",
+  "generated_at": "2026-12-28T12:30:04.446641-05:00",
+  "code_sha": "81f4e69f2d9d52ab23678c263870c081f711ee7e",
+  "mode": "equity_research",
+  "feed": "iex",
+  "data_status": "outside_active_window",
+  "research_status": "completed",
+  "symbols": [
+    "SPY",
+    "QQQ",
+    "IWM",
+    "DIA",
+    "XLK",
+    "XLF",
+    "XLE",
+    "XLY",
+    "SMH",
+    "AAPL",
+    "MSFT",
+    "NVDA",
+    "AMZN",
+    "META",
+    "GOOGL",
+    "TSLA",
+    "AMD",
+    "ARM",
+    "AVGO",
+    "COIN",
+    "MSTR",
+    "PLTR",
+    "SHOP",
+    "SNOW",
+    "NET",
+    "CRWD",
+    "DDOG",
+    "RIVN",
+    "SOFI",
+    "HOOD",
+    "MARA",
+    "RIOT",
+    "ROKU",
+    "DKNG",
+    "UBER",
+    "LYFT",
+    "XYZ",
+    "AFRM"
+  ],
+  "fresh_symbols": [
+    "SPY",
+    "QQQ",
+    "IWM",
+    "DIA",
+    "XLK",
+    "XLF",
+    "XLE",
+    "XLY",
+    "SMH",
+    "AAPL",
+    "MSFT",
+    "NVDA",
+    "AMZN",
+    "META",
+    "GOOGL",
+    "TSLA",
+    "AMD",
+    "ARM",
+    "AVGO",
+    "COIN",
+    "MSTR",
+    "PLTR",
+    "SHOP",
+    "SNOW",
+    "NET",
+    "CRWD",
+    "DDOG",
+    "RIVN",
+    "SOFI",
+    "HOOD",
+    "MARA",
+    "RIOT",
+    "DKNG",
+    "UBER",
+    "LYFT",
+    "XYZ",
+    "AFRM"
+  ],
+  "coverage_fraction": 0.9736842105263158,
+  "cycles": 176,
+  "request_failures": 0,
+  "signal_errors": 0,
+  "last_data_at": "2026-12-28T12:30:00.729751-05:00",
+  "last_cycle_at": "2026-12-28T12:30:00.729751-05:00",
+  "session_start": "2026-12-28T09:30:11.639276-05:00",
+  "broker_entries_enabled": false,
+  "counts_toward_options_readiness": false,
+  "options_pnl": null,
+  "broker_realized_pnl": null,
+  "signals": [
+    {
+      "id": "XLK|vwap_reclaim|short|2026-12-28T09:50:00-05:00",
+      "symbol": "XLK",
+      "strategy": "vwap_reclaim",
+      "direction": "short",
+      "confirmed_at": "2026-12-28T09:50:00-05:00",
+      "observed_at": "2026-12-28T09:50:45.022071-05:00",
+      "signal_lag_seconds": 45.022071,
+      "entry_bar": "2026-12-28T09:55:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": -6.6305,
+        "15": -14.4665,
+        "30": -23.5081
+      }
+    },
+    {
+      "id": "NVDA|vwap_reclaim|short|2026-12-28T09:50:00-05:00",
+      "symbol": "NVDA",
+      "strategy": "vwap_reclaim",
+      "direction": "short",
+      "confirmed_at": "2026-12-28T09:50:00-05:00",
+      "observed_at": "2026-12-28T09:50:45.022071-05:00",
+      "signal_lag_seconds": 45.022071,
+      "entry_bar": "2026-12-28T09:55:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": 1.4367,
+        "15": -17.5993,
+        "30": -45.2554
+      }
+    },
+    {
+      "id": "XLE|vwap_reclaim|long|2026-12-28T09:55:00-05:00",
+      "symbol": "XLE",
+      "strategy": "vwap_reclaim",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T09:55:00-05:00",
+      "observed_at": "2026-12-28T09:55:52.838310-05:00",
+      "signal_lag_seconds": 52.83831,
+      "entry_bar": "2026-12-28T10:00:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": 2.4052,
+        "15": -14.4312,
+        "30": -27.2589
+      }
+    },
+    {
+      "id": "DKNG|vwap_reclaim|long|2026-12-28T09:55:00-05:00",
+      "symbol": "DKNG",
+      "strategy": "vwap_reclaim",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T09:55:00-05:00",
+      "observed_at": "2026-12-28T09:55:52.838310-05:00",
+      "signal_lag_seconds": 52.83831,
+      "entry_bar": "2026-12-28T10:00:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": 0.0,
+        "15": 83.3565,
+        "30": -80.5779
+      }
+    },
+    {
+      "id": "SPY|vwap_reclaim|long|2026-12-28T10:00:00-05:00",
+      "symbol": "SPY",
+      "strategy": "vwap_reclaim",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T10:00:00-05:00",
+      "observed_at": "2026-12-28T10:01:00.695988-05:00",
+      "signal_lag_seconds": 60.695988,
+      "entry_bar": "2026-12-28T10:05:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": 2.9211,
+        "15": 15.6922,
+        "30": 15.0129
+      }
+    },
+    {
+      "id": "AMZN|vwap_reclaim|long|2026-12-28T10:00:00-05:00",
+      "symbol": "AMZN",
+      "strategy": "vwap_reclaim",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T10:00:00-05:00",
+      "observed_at": "2026-12-28T10:01:00.695988-05:00",
+      "signal_lag_seconds": 60.695988,
+      "entry_bar": "2026-12-28T10:05:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": 24.182,
+        "15": 49.8296,
+        "30": 49.6464
+      }
+    },
+    {
+      "id": "META|vwap_reclaim|long|2026-12-28T10:00:00-05:00",
+      "symbol": "META",
+      "strategy": "vwap_reclaim",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T10:00:00-05:00",
+      "observed_at": "2026-12-28T10:01:00.695988-05:00",
+      "signal_lag_seconds": 60.695988,
+      "entry_bar": "2026-12-28T10:05:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": -2.1977,
+        "15": 16.0703,
+        "30": 3.4338
+      }
+    },
+    {
+      "id": "SNOW|vwap_reclaim|long|2026-12-28T10:00:00-05:00",
+      "symbol": "SNOW",
+      "strategy": "vwap_reclaim",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T10:00:00-05:00",
+      "observed_at": "2026-12-28T10:01:00.695988-05:00",
+      "signal_lag_seconds": 60.695988,
+      "entry_bar": "2026-12-28T10:05:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": -7.0166,
+        "15": 66.3236,
+        "30": 14.0332
+      }
+    },
+    {
+      "id": "QQQ|vwap_reclaim|long|2026-12-28T10:05:00-05:00",
+      "symbol": "QQQ",
+      "strategy": "vwap_reclaim",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T10:05:00-05:00",
+      "observed_at": "2026-12-28T10:05:10.119362-05:00",
+      "signal_lag_seconds": 10.119362,
+      "entry_bar": "2026-12-28T10:10:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": 18.797,
+        "15": -0.148,
+        "30": -4.2922
+      }
+    },
+    {
+      "id": "XLK|vwap_reclaim|long|2026-12-28T10:05:00-05:00",
+      "symbol": "XLK",
+      "strategy": "vwap_reclaim",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T10:05:00-05:00",
+      "observed_at": "2026-12-28T10:05:10.119362-05:00",
+      "signal_lag_seconds": 10.119362,
+      "entry_bar": "2026-12-28T10:10:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": 22.8489,
+        "15": -1.2026,
+        "30": -14.4309
+      }
+    },
+    {
+      "id": "XLF|vwap_reclaim|short|2026-12-28T10:05:00-05:00",
+      "symbol": "XLF",
+      "strategy": "vwap_reclaim",
+      "direction": "short",
+      "confirmed_at": "2026-12-28T10:05:00-05:00",
+      "observed_at": "2026-12-28T10:05:10.119362-05:00",
+      "signal_lag_seconds": 10.119362,
+      "entry_bar": "2026-12-28T10:10:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": -8.935,
+        "15": -11.6154,
+        "30": -22.3374
+      }
+    },
+    {
+      "id": "AFRM|vwap_reclaim|short|2026-12-28T10:05:00-05:00",
+      "symbol": "AFRM",
+      "strategy": "vwap_reclaim",
+      "direction": "short",
+      "confirmed_at": "2026-12-28T10:05:00-05:00",
+      "observed_at": "2026-12-28T10:05:10.119362-05:00",
+      "signal_lag_seconds": 10.119362,
+      "entry_bar": "2026-12-28T10:10:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": null,
+        "15": null,
+        "30": null
+      }
+    },
+    {
+      "id": "SHOP|orb|short|2026-12-28T10:10:00-05:00",
+      "symbol": "SHOP",
+      "strategy": "orb",
+      "direction": "short",
+      "confirmed_at": "2026-12-28T10:10:00-05:00",
+      "observed_at": "2026-12-28T10:10:18.275118-05:00",
+      "signal_lag_seconds": 18.275118,
+      "entry_bar": "2026-12-28T10:15:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": -53.7634,
+        "15": -20.8117,
+        "30": -69.3722
+      }
+    },
+    {
+      "id": "LYFT|vwap_reclaim|long|2026-12-28T10:10:00-05:00",
+      "symbol": "LYFT",
+      "strategy": "vwap_reclaim",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T10:10:00-05:00",
+      "observed_at": "2026-12-28T10:10:18.275118-05:00",
+      "signal_lag_seconds": 18.275118,
+      "entry_bar": "2026-12-28T10:15:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": 41.0613,
+        "15": 94.7568,
+        "30": 91.5982
+      }
+    },
+    {
+      "id": "IWM|vwap_reclaim|long|2026-12-28T10:15:00-05:00",
+      "symbol": "IWM",
+      "strategy": "vwap_reclaim",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T10:15:00-05:00",
+      "observed_at": "2026-12-28T10:15:28.341653-05:00",
+      "signal_lag_seconds": 28.341653,
+      "entry_bar": "2026-12-28T10:20:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": -12.6861,
+        "15": 4.8506,
+        "30": -13.8055
+      }
+    },
+    {
+      "id": "UBER|vwap_reclaim|short|2026-12-28T10:15:00-05:00",
+      "symbol": "UBER",
+      "strategy": "vwap_reclaim",
+      "direction": "short",
+      "confirmed_at": "2026-12-28T10:15:00-05:00",
+      "observed_at": "2026-12-28T10:15:28.341653-05:00",
+      "signal_lag_seconds": 28.341653,
+      "entry_bar": "2026-12-28T10:20:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": -12.3824,
+        "15": -38.7981,
+        "30": -13.2079
+      }
+    },
+    {
+      "id": "XLE|vwap_reclaim|short|2026-12-28T10:20:00-05:00",
+      "symbol": "XLE",
+      "strategy": "vwap_reclaim",
+      "direction": "short",
+      "confirmed_at": "2026-12-28T10:20:00-05:00",
+      "observed_at": "2026-12-28T10:20:38.045334-05:00",
+      "signal_lag_seconds": 38.045334,
+      "entry_bar": "2026-12-28T10:25:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": -2.4124,
+        "15": -8.8453,
+        "30": 2.4124
+      }
+    },
+    {
+      "id": "MSFT|vwap_reclaim|long|2026-12-28T10:20:00-05:00",
+      "symbol": "MSFT",
+      "strategy": "vwap_reclaim",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T10:20:00-05:00",
+      "observed_at": "2026-12-28T10:20:38.045334-05:00",
+      "signal_lag_seconds": 38.045334,
+      "entry_bar": "2026-12-28T10:25:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": 2.0436,
+        "15": -18.8223,
+        "30": -17.9618
+      }
+    },
+    {
+      "id": "AMZN|orb|long|2026-12-28T10:20:00-05:00",
+      "symbol": "AMZN",
+      "strategy": "orb",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T10:20:00-05:00",
+      "observed_at": "2026-12-28T10:20:38.045334-05:00",
+      "signal_lag_seconds": 38.045334,
+      "entry_bar": "2026-12-28T10:25:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": 15.3097,
+        "15": -15.492,
+        "30": -30.0727
+      }
+    },
+    {
+      "id": "SNOW|orb|long|2026-12-28T10:20:00-05:00",
+      "symbol": "SNOW",
+      "strategy": "orb",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T10:20:00-05:00",
+      "observed_at": "2026-12-28T10:20:38.045334-05:00",
+      "signal_lag_seconds": 38.045334,
+      "entry_bar": "2026-12-28T10:25:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": -1.3317,
+        "15": -41.1153,
+        "30": -83.7287
+      }
+    },
+    {
+      "id": "NET|vwap_reclaim|long|2026-12-28T10:20:00-05:00",
+      "symbol": "NET",
+      "strategy": "vwap_reclaim",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T10:20:00-05:00",
+      "observed_at": "2026-12-28T10:20:38.045334-05:00",
+      "signal_lag_seconds": 38.045334,
+      "entry_bar": "2026-12-28T10:25:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": -2.8151,
+        "15": -72.1689,
+        "30": -86.2444
+      }
+    },
+    {
+      "id": "DDOG|orb|long|2026-12-28T10:20:00-05:00",
+      "symbol": "DDOG",
+      "strategy": "orb",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T10:20:00-05:00",
+      "observed_at": "2026-12-28T10:20:38.045334-05:00",
+      "signal_lag_seconds": 38.045334,
+      "entry_bar": "2026-12-28T10:25:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": 0.0,
+        "15": -48.7229,
+        "30": -57.4418
+      }
+    },
+    {
+      "id": "DIA|vwap_reclaim|long|2026-12-28T10:25:00-05:00",
+      "symbol": "DIA",
+      "strategy": "vwap_reclaim",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T10:25:00-05:00",
+      "observed_at": "2026-12-28T10:25:47.389313-05:00",
+      "signal_lag_seconds": 47.389313,
+      "entry_bar": "2026-12-28T10:30:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": 0.0,
+        "15": null,
+        "30": null
+      }
+    },
+    {
+      "id": "XLY|vwap_reclaim|long|2026-12-28T10:25:00-05:00",
+      "symbol": "XLY",
+      "strategy": "vwap_reclaim",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T10:25:00-05:00",
+      "observed_at": "2026-12-28T10:25:47.389313-05:00",
+      "signal_lag_seconds": 47.389313,
+      "entry_bar": "2026-12-28T10:30:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": 0.8442,
+        "15": -4.2212,
+        "30": -9.7087
+      }
+    },
+    {
+      "id": "GOOGL|vwap_reclaim|long|2026-12-28T10:25:00-05:00",
+      "symbol": "GOOGL",
+      "strategy": "vwap_reclaim",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T10:25:00-05:00",
+      "observed_at": "2026-12-28T10:25:47.389313-05:00",
+      "signal_lag_seconds": 47.389313,
+      "entry_bar": "2026-12-28T10:30:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": -13.3329,
+        "15": -36.3624,
+        "30": -22.1637
+      }
+    },
+    {
+      "id": "XLF|vwap_reclaim|long|2026-12-28T10:35:00-05:00",
+      "symbol": "XLF",
+      "strategy": "vwap_reclaim",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T10:35:00-05:00",
+      "observed_at": "2026-12-28T10:35:05.375622-05:00",
+      "signal_lag_seconds": 5.375622,
+      "entry_bar": "2026-12-28T10:40:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": -7.1339,
+        "15": -9.8092,
+        "30": -16.9431
+      }
+    },
+    {
+      "id": "SHOP|vwap_reclaim|short|2026-12-28T10:35:00-05:00",
+      "symbol": "SHOP",
+      "strategy": "vwap_reclaim",
+      "direction": "short",
+      "confirmed_at": "2026-12-28T10:35:00-05:00",
+      "observed_at": "2026-12-28T10:35:05.375622-05:00",
+      "signal_lag_seconds": 5.375622,
+      "entry_bar": "2026-12-28T10:40:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": -29.0773,
+        "15": -75.7161,
+        "30": -25.0468
+      }
+    },
+    {
+      "id": "RIVN|orb|short|2026-12-28T10:35:00-05:00",
+      "symbol": "RIVN",
+      "strategy": "orb",
+      "direction": "short",
+      "confirmed_at": "2026-12-28T10:35:00-05:00",
+      "observed_at": "2026-12-28T10:35:05.375622-05:00",
+      "signal_lag_seconds": 5.375622,
+      "entry_bar": "2026-12-28T10:40:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": 23.9425,
+        "15": 39.9042,
+        "30": 15.9617
+      }
+    },
+    {
+      "id": "MARA|vwap_reclaim|short|2026-12-28T10:35:00-05:00",
+      "symbol": "MARA",
+      "strategy": "vwap_reclaim",
+      "direction": "short",
+      "confirmed_at": "2026-12-28T10:35:00-05:00",
+      "observed_at": "2026-12-28T10:35:05.375622-05:00",
+      "signal_lag_seconds": 5.375622,
+      "entry_bar": "2026-12-28T10:40:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": 72.4638,
+        "15": 62.1118,
+        "30": 103.5197
+      }
+    },
+    {
+      "id": "UBER|vwap_reclaim|long|2026-12-28T10:35:00-05:00",
+      "symbol": "UBER",
+      "strategy": "vwap_reclaim",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T10:35:00-05:00",
+      "observed_at": "2026-12-28T10:35:05.375622-05:00",
+      "signal_lag_seconds": 5.375622,
+      "entry_bar": "2026-12-28T10:40:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": -20.5609,
+        "15": -23.0282,
+        "30": -42.7667
+      }
+    },
+    {
+      "id": "AFRM|vwap_reclaim|long|2026-12-28T10:40:00-05:00",
+      "symbol": "AFRM",
+      "strategy": "vwap_reclaim",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T10:40:00-05:00",
+      "observed_at": "2026-12-28T10:40:15.196091-05:00",
+      "signal_lag_seconds": 15.196091,
+      "entry_bar": "2026-12-28T10:45:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": -7.3964,
+        "15": -0.7396,
+        "30": 0.0
+      }
+    },
+    {
+      "id": "GOOGL|vwap_reclaim|short|2026-12-28T10:45:00-05:00",
+      "symbol": "GOOGL",
+      "strategy": "vwap_reclaim",
+      "direction": "short",
+      "confirmed_at": "2026-12-28T10:45:00-05:00",
+      "observed_at": "2026-12-28T10:45:24.084427-05:00",
+      "signal_lag_seconds": 24.084427,
+      "entry_bar": "2026-12-28T10:50:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": -11.8051,
+        "15": -4.6873,
+        "30": -7.2914
+      }
+    },
+    {
+      "id": "AVGO|vwap_reclaim|short|2026-12-28T10:45:00-05:00",
+      "symbol": "AVGO",
+      "strategy": "vwap_reclaim",
+      "direction": "short",
+      "confirmed_at": "2026-12-28T10:45:00-05:00",
+      "observed_at": "2026-12-28T10:45:24.084427-05:00",
+      "signal_lag_seconds": 24.084427,
+      "entry_bar": "2026-12-28T10:50:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": -1.3858,
+        "15": 3.0237,
+        "30": 13.6065
+      }
+    },
+    {
+      "id": "NET|orb|short|2026-12-28T10:45:00-05:00",
+      "symbol": "NET",
+      "strategy": "orb",
+      "direction": "short",
+      "confirmed_at": "2026-12-28T10:45:00-05:00",
+      "observed_at": "2026-12-28T10:45:24.084427-05:00",
+      "signal_lag_seconds": 24.084427,
+      "entry_bar": "2026-12-28T10:50:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": 10.5727,
+        "15": 4.8996,
+        "30": -12.7646
+      }
+    },
+    {
+      "id": "AMD|vwap_reclaim|short|2026-12-28T10:50:00-05:00",
+      "symbol": "AMD",
+      "strategy": "vwap_reclaim",
+      "direction": "short",
+      "confirmed_at": "2026-12-28T10:50:00-05:00",
+      "observed_at": "2026-12-28T10:50:33.666329-05:00",
+      "signal_lag_seconds": 33.666329,
+      "entry_bar": "2026-12-28T10:55:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": 11.1386,
+        "15": 20.4738,
+        "30": 25.5657
+      }
+    },
+    {
+      "id": "SNOW|vwap_reclaim|short|2026-12-28T10:50:00-05:00",
+      "symbol": "SNOW",
+      "strategy": "vwap_reclaim",
+      "direction": "short",
+      "confirmed_at": "2026-12-28T10:50:00-05:00",
+      "observed_at": "2026-12-28T10:50:33.666329-05:00",
+      "signal_lag_seconds": 33.666329,
+      "entry_bar": "2026-12-28T10:55:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": 21.669,
+        "15": 11.5904,
+        "30": -31.9156
+      }
+    },
+    {
+      "id": "DDOG|vwap_reclaim|short|2026-12-28T10:50:00-05:00",
+      "symbol": "DDOG",
+      "strategy": "vwap_reclaim",
+      "direction": "short",
+      "confirmed_at": "2026-12-28T10:50:00-05:00",
+      "observed_at": "2026-12-28T10:50:33.666329-05:00",
+      "signal_lag_seconds": 33.666329,
+      "entry_bar": "2026-12-28T10:55:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": 35.6147,
+        "15": 20.6462,
+        "30": 42.8409
+      }
+    },
+    {
+      "id": "MSFT|vwap_reclaim|long|2026-12-28T10:55:00-05:00",
+      "symbol": "MSFT",
+      "strategy": "vwap_reclaim",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T10:55:00-05:00",
+      "observed_at": "2026-12-28T10:55:43.048211-05:00",
+      "signal_lag_seconds": 43.048211,
+      "entry_bar": "2026-12-28T11:00:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": 6.4788,
+        "15": 18.0326,
+        "30": 23.8635
+      }
+    },
+    {
+      "id": "CRWD|vwap_reclaim|short|2026-12-28T10:55:00-05:00",
+      "symbol": "CRWD",
+      "strategy": "vwap_reclaim",
+      "direction": "short",
+      "confirmed_at": "2026-12-28T10:55:00-05:00",
+      "observed_at": "2026-12-28T10:55:43.048211-05:00",
+      "signal_lag_seconds": 43.048211,
+      "entry_bar": "2026-12-28T11:00:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": -13.7233,
+        "15": -32.1518,
+        "30": null
+      }
+    },
+    {
+      "id": "AFRM|vwap_reclaim|short|2026-12-28T10:55:00-05:00",
+      "symbol": "AFRM",
+      "strategy": "vwap_reclaim",
+      "direction": "short",
+      "confirmed_at": "2026-12-28T10:55:00-05:00",
+      "observed_at": "2026-12-28T10:55:43.048211-05:00",
+      "signal_lag_seconds": 43.048211,
+      "entry_bar": "2026-12-28T11:00:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": 3.6977,
+        "15": 1.4791,
+        "30": null
+      }
+    },
+    {
+      "id": "IWM|vwap_reclaim|short|2026-12-28T11:00:00-05:00",
+      "symbol": "IWM",
+      "strategy": "vwap_reclaim",
+      "direction": "short",
+      "confirmed_at": "2026-12-28T11:00:00-05:00",
+      "observed_at": "2026-12-28T11:00:51.749354-05:00",
+      "signal_lag_seconds": 51.749354,
+      "entry_bar": "2026-12-28T11:05:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": 7.6749,
+        "15": -3.1823,
+        "30": 7.3005
+      }
+    },
+    {
+      "id": "MSTR|vwap_reclaim|short|2026-12-28T11:00:00-05:00",
+      "symbol": "MSTR",
+      "strategy": "vwap_reclaim",
+      "direction": "short",
+      "confirmed_at": "2026-12-28T11:00:00-05:00",
+      "observed_at": "2026-12-28T11:00:51.749354-05:00",
+      "signal_lag_seconds": 51.749354,
+      "entry_bar": "2026-12-28T11:05:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": 5.5679,
+        "15": 76.3602,
+        "30": 25.4534
+      }
+    },
+    {
+      "id": "XLK|vwap_reclaim|short|2026-12-28T11:05:00-05:00",
+      "symbol": "XLK",
+      "strategy": "vwap_reclaim",
+      "direction": "short",
+      "confirmed_at": "2026-12-28T11:05:00-05:00",
+      "observed_at": "2026-12-28T11:06:00.840600-05:00",
+      "signal_lag_seconds": 60.8406,
+      "entry_bar": "2026-12-28T11:10:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": -4.5264,
+        "15": -3.3194,
+        "30": -17.2003
+      }
+    },
+    {
+      "id": "META|vwap_reclaim|short|2026-12-28T11:05:00-05:00",
+      "symbol": "META",
+      "strategy": "vwap_reclaim",
+      "direction": "short",
+      "confirmed_at": "2026-12-28T11:05:00-05:00",
+      "observed_at": "2026-12-28T11:06:00.840600-05:00",
+      "signal_lag_seconds": 60.8406,
+      "entry_bar": "2026-12-28T11:10:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": 11.7259,
+        "15": -15.0368,
+        "30": -22.7621
+      }
+    },
+    {
+      "id": "SPY|vwap_reclaim|short|2026-12-28T11:10:00-05:00",
+      "symbol": "SPY",
+      "strategy": "vwap_reclaim",
+      "direction": "short",
+      "confirmed_at": "2026-12-28T11:10:00-05:00",
+      "observed_at": "2026-12-28T11:10:10.205118-05:00",
+      "signal_lag_seconds": 10.205118,
+      "entry_bar": "2026-12-28T11:15:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": -1.3583,
+        "15": -0.4754,
+        "30": -5.9085
+      }
+    },
+    {
+      "id": "QQQ|vwap_reclaim|short|2026-12-28T11:10:00-05:00",
+      "symbol": "QQQ",
+      "strategy": "vwap_reclaim",
+      "direction": "short",
+      "confirmed_at": "2026-12-28T11:10:00-05:00",
+      "observed_at": "2026-12-28T11:10:10.205118-05:00",
+      "signal_lag_seconds": 10.205118,
+      "entry_bar": "2026-12-28T11:15:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": -4.9679,
+        "15": -7.1924,
+        "30": -12.8276
+      }
+    },
+    {
+      "id": "MSFT|vwap_reclaim|short|2026-12-28T11:10:00-05:00",
+      "symbol": "MSFT",
+      "strategy": "vwap_reclaim",
+      "direction": "short",
+      "confirmed_at": "2026-12-28T11:10:00-05:00",
+      "observed_at": "2026-12-28T11:10:10.205118-05:00",
+      "signal_lag_seconds": 10.205118,
+      "entry_bar": "2026-12-28T11:15:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": -3.7732,
+        "15": -7.6542,
+        "30": -27.3825
+      }
+    },
+    {
+      "id": "AMZN|vwap_reclaim|short|2026-12-28T11:10:00-05:00",
+      "symbol": "AMZN",
+      "strategy": "vwap_reclaim",
+      "direction": "short",
+      "confirmed_at": "2026-12-28T11:10:00-05:00",
+      "observed_at": "2026-12-28T11:10:10.205118-05:00",
+      "signal_lag_seconds": 10.205118,
+      "entry_bar": "2026-12-28T11:15:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": -3.298,
+        "15": -9.8941,
+        "30": -12.276
+      }
+    },
+    {
+      "id": "SOFI|vwap_reclaim|short|2026-12-28T11:10:00-05:00",
+      "symbol": "SOFI",
+      "strategy": "vwap_reclaim",
+      "direction": "short",
+      "confirmed_at": "2026-12-28T11:10:00-05:00",
+      "observed_at": "2026-12-28T11:10:10.205118-05:00",
+      "signal_lag_seconds": 10.205118,
+      "entry_bar": "2026-12-28T11:15:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": -3.83,
+        "15": 3.83,
+        "30": -45.9594
+      }
+    },
+    {
+      "id": "UBER|vwap_reclaim|short|2026-12-28T11:10:00-05:00",
+      "symbol": "UBER",
+      "strategy": "vwap_reclaim",
+      "direction": "short",
+      "confirmed_at": "2026-12-28T11:10:00-05:00",
+      "observed_at": "2026-12-28T11:10:10.205118-05:00",
+      "signal_lag_seconds": 10.205118,
+      "entry_bar": "2026-12-28T11:15:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": 4.1288,
+        "15": -4.9546,
+        "30": -0.8258
+      }
+    },
+    {
+      "id": "LYFT|vwap_reclaim|short|2026-12-28T11:15:00-05:00",
+      "symbol": "LYFT",
+      "strategy": "vwap_reclaim",
+      "direction": "short",
+      "confirmed_at": "2026-12-28T11:15:00-05:00",
+      "observed_at": "2026-12-28T11:15:20.555187-05:00",
+      "signal_lag_seconds": 20.555187,
+      "entry_bar": "2026-12-28T11:20:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": -56.8541,
+        "15": -50.537,
+        "30": -41.0613
+      }
+    },
+    {
+      "id": "SMH|vwap_reclaim|short|2026-12-28T11:20:00-05:00",
+      "symbol": "SMH",
+      "strategy": "vwap_reclaim",
+      "direction": "short",
+      "confirmed_at": "2026-12-28T11:20:00-05:00",
+      "observed_at": "2026-12-28T11:20:30.930223-05:00",
+      "signal_lag_seconds": 30.930223,
+      "entry_bar": "2026-12-28T11:25:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": -13.1884,
+        "15": -35.6201,
+        "30": -50.2739
+      }
+    },
+    {
+      "id": "ARM|vwap_reclaim|short|2026-12-28T11:20:00-05:00",
+      "symbol": "ARM",
+      "strategy": "vwap_reclaim",
+      "direction": "short",
+      "confirmed_at": "2026-12-28T11:20:00-05:00",
+      "observed_at": "2026-12-28T11:20:30.930223-05:00",
+      "signal_lag_seconds": 30.930223,
+      "entry_bar": "2026-12-28T11:25:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": 2.1854,
+        "15": -34.4206,
+        "30": -58.4604
+      }
+    },
+    {
+      "id": "AVGO|vwap_reclaim|short|2026-12-28T11:20:00-05:00",
+      "symbol": "AVGO",
+      "strategy": "vwap_reclaim",
+      "direction": "short",
+      "confirmed_at": "2026-12-28T11:20:00-05:00",
+      "observed_at": "2026-12-28T11:20:30.930223-05:00",
+      "signal_lag_seconds": 30.930223,
+      "entry_bar": "2026-12-28T11:25:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": -8.326,
+        "15": -13.372,
+        "30": -33.8085
+      }
+    },
+    {
+      "id": "PLTR|vwap_reclaim|long|2026-12-28T11:20:00-05:00",
+      "symbol": "PLTR",
+      "strategy": "vwap_reclaim",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T11:20:00-05:00",
+      "observed_at": "2026-12-28T11:20:30.930223-05:00",
+      "signal_lag_seconds": 30.930223,
+      "entry_bar": "2026-12-28T11:25:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": 5.5964,
+        "15": -9.2462,
+        "30": 19.4657
+      }
+    },
+    {
+      "id": "SPY|vwap_reclaim|long|2026-12-28T11:25:00-05:00",
+      "symbol": "SPY",
+      "strategy": "vwap_reclaim",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T11:25:00-05:00",
+      "observed_at": "2026-12-28T11:25:40.681801-05:00",
+      "signal_lag_seconds": 40.681801,
+      "entry_bar": "2026-12-28T11:30:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": 7.5387,
+        "15": 6.2483,
+        "30": 19.6957
+      }
+    },
+    {
+      "id": "XLF|vwap_reclaim|long|2026-12-28T11:25:00-05:00",
+      "symbol": "XLF",
+      "strategy": "vwap_reclaim",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T11:25:00-05:00",
+      "observed_at": "2026-12-28T11:25:40.681801-05:00",
+      "signal_lag_seconds": 40.681801,
+      "entry_bar": "2026-12-28T11:30:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": 1.7848,
+        "15": -3.5695,
+        "30": 3.5695
+      }
+    },
+    {
+      "id": "XLE|vwap_reclaim|long|2026-12-28T11:25:00-05:00",
+      "symbol": "XLE",
+      "strategy": "vwap_reclaim",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T11:25:00-05:00",
+      "observed_at": "2026-12-28T11:25:40.681801-05:00",
+      "signal_lag_seconds": 40.681801,
+      "entry_bar": "2026-12-28T11:30:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": 0.0,
+        "15": 3.2126,
+        "30": 7.2283
+      }
+    },
+    {
+      "id": "XLY|vwap_reclaim|long|2026-12-28T11:25:00-05:00",
+      "symbol": "XLY",
+      "strategy": "vwap_reclaim",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T11:25:00-05:00",
+      "observed_at": "2026-12-28T11:25:40.681801-05:00",
+      "signal_lag_seconds": 40.681801,
+      "entry_bar": "2026-12-28T11:30:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": -0.8451,
+        "15": -8.4509,
+        "30": -1.6902
+      }
+    },
+    {
+      "id": "MSFT|vwap_reclaim|long|2026-12-28T11:35:00-05:00",
+      "symbol": "MSFT",
+      "strategy": "vwap_reclaim",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T11:35:00-05:00",
+      "observed_at": "2026-12-28T11:35:59.494642-05:00",
+      "signal_lag_seconds": 59.494642,
+      "entry_bar": "2026-12-28T11:40:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": 3.8719,
+        "15": 18.499,
+        "30": 15.7026
+      }
+    },
+    {
+      "id": "SMH|vwap_reclaim|long|2026-12-28T11:40:00-05:00",
+      "symbol": "SMH",
+      "strategy": "vwap_reclaim",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T11:40:00-05:00",
+      "observed_at": "2026-12-28T11:40:11.536937-05:00",
+      "signal_lag_seconds": 11.536937,
+      "entry_bar": "2026-12-28T11:45:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": 22.2407,
+        "15": 28.0817,
+        "30": 8.4245
+      }
+    },
+    {
+      "id": "GOOGL|vwap_reclaim|long|2026-12-28T11:40:00-05:00",
+      "symbol": "GOOGL",
+      "strategy": "vwap_reclaim",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T11:40:00-05:00",
+      "observed_at": "2026-12-28T11:40:11.536937-05:00",
+      "signal_lag_seconds": 11.536937,
+      "entry_bar": "2026-12-28T11:45:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": 7.7975,
+        "15": 16.4613,
+        "30": 25.4717
+      }
+    },
+    {
+      "id": "AVGO|vwap_reclaim|long|2026-12-28T11:40:00-05:00",
+      "symbol": "AVGO",
+      "strategy": "vwap_reclaim",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T11:40:00-05:00",
+      "observed_at": "2026-12-28T11:40:11.536937-05:00",
+      "signal_lag_seconds": 11.536937,
+      "entry_bar": "2026-12-28T11:45:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": 11.8266,
+        "15": 19.3755,
+        "30": 32.7118
+      }
+    },
+    {
+      "id": "XLK|vwap_reclaim|long|2026-12-28T11:45:00-05:00",
+      "symbol": "XLK",
+      "strategy": "vwap_reclaim",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T11:45:00-05:00",
+      "observed_at": "2026-12-28T11:45:22.056386-05:00",
+      "signal_lag_seconds": 22.056386,
+      "entry_bar": "2026-12-28T11:50:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": 3.9085,
+        "15": 5.7124,
+        "30": 2.1046
+      }
+    },
+    {
+      "id": "ARM|vwap_reclaim|long|2026-12-28T11:45:00-05:00",
+      "symbol": "ARM",
+      "strategy": "vwap_reclaim",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T11:45:00-05:00",
+      "observed_at": "2026-12-28T11:45:22.056386-05:00",
+      "signal_lag_seconds": 22.056386,
+      "entry_bar": "2026-12-28T11:50:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": -20.0575,
+        "15": 0.5421,
+        "30": -15.1786
+      }
+    },
+    {
+      "id": "SOFI|vwap_reclaim|long|2026-12-28T11:45:00-05:00",
+      "symbol": "SOFI",
+      "strategy": "vwap_reclaim",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T11:45:00-05:00",
+      "observed_at": "2026-12-28T11:45:22.056386-05:00",
+      "signal_lag_seconds": 22.056386,
+      "entry_bar": "2026-12-28T11:50:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": 7.6161,
+        "15": 11.4242,
+        "30": 19.0404
+      }
+    },
+    {
+      "id": "XLE|vwap_reclaim|long|2026-12-28T11:50:00-05:00",
+      "symbol": "XLE",
+      "strategy": "vwap_reclaim",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T11:50:00-05:00",
+      "observed_at": "2026-12-28T11:50:32.286618-05:00",
+      "signal_lag_seconds": 32.286618,
+      "entry_bar": "2026-12-28T11:55:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": 5.6211,
+        "15": 5.6211,
+        "30": -4.8181
+      }
+    },
+    {
+      "id": "CRWD|vwap_reclaim|long|2026-12-28T11:50:00-05:00",
+      "symbol": "CRWD",
+      "strategy": "vwap_reclaim",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T11:50:00-05:00",
+      "observed_at": "2026-12-28T11:50:32.286618-05:00",
+      "signal_lag_seconds": 32.286618,
+      "entry_bar": "2026-12-28T11:55:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": 5.8316,
+        "15": 18.2723,
+        "30": -20.9937
+      }
+    },
+    {
+      "id": "AFRM|vwap_reclaim|long|2026-12-28T11:50:00-05:00",
+      "symbol": "AFRM",
+      "strategy": "vwap_reclaim",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T11:50:00-05:00",
+      "observed_at": "2026-12-28T11:50:32.286618-05:00",
+      "signal_lag_seconds": 32.286618,
+      "entry_bar": "2026-12-28T11:55:00-05:00",
+      "prospective": true,
+      "exclusion_reason": null,
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": 0.0,
+        "15": 5.1546,
+        "30": 29.4551
+      }
+    },
+    {
+      "id": "QQQ|vwap_reclaim|long|2026-12-28T11:55:00-05:00",
+      "symbol": "QQQ",
+      "strategy": "vwap_reclaim",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T11:55:00-05:00",
+      "observed_at": "2026-12-28T11:55:42.430012-05:00",
+      "signal_lag_seconds": 42.430012,
+      "entry_bar": "2026-12-28T12:00:00-05:00",
+      "prospective": false,
+      "exclusion_reason": "late_discovery_or_entry_cutoff",
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": -2.3656,
+        "15": -3.1049,
+        "30": -6.8011
+      }
+    },
+    {
+      "id": "XLK|orb|long|2026-12-28T11:55:00-05:00",
+      "symbol": "XLK",
+      "strategy": "orb",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T11:55:00-05:00",
+      "observed_at": "2026-12-28T11:55:42.430012-05:00",
+      "signal_lag_seconds": 42.430012,
+      "entry_bar": "2026-12-28T12:00:00-05:00",
+      "prospective": false,
+      "exclusion_reason": "late_discovery_or_entry_cutoff",
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": -3.0039,
+        "15": -6.6086,
+        "30": -12.6164
+      }
+    },
+    {
+      "id": "META|vwap_reclaim|long|2026-12-28T11:55:00-05:00",
+      "symbol": "META",
+      "strategy": "vwap_reclaim",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T11:55:00-05:00",
+      "observed_at": "2026-12-28T11:55:42.430012-05:00",
+      "signal_lag_seconds": 42.430012,
+      "entry_bar": "2026-12-28T12:00:00-05:00",
+      "prospective": false,
+      "exclusion_reason": "late_discovery_or_entry_cutoff",
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": 3.4314,
+        "15": 8.9217,
+        "30": -0.6863
+      }
+    },
+    {
+      "id": "PLTR|vwap_reclaim|long|2026-12-28T11:55:00-05:00",
+      "symbol": "PLTR",
+      "strategy": "vwap_reclaim",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T11:55:00-05:00",
+      "observed_at": "2026-12-28T11:55:42.430012-05:00",
+      "signal_lag_seconds": 42.430012,
+      "entry_bar": "2026-12-28T12:00:00-05:00",
+      "prospective": false,
+      "exclusion_reason": "late_discovery_or_entry_cutoff",
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": -3.6386,
+        "15": 9.4603,
+        "30": -8.49
+      }
+    },
+    {
+      "id": "SNOW|vwap_reclaim|long|2026-12-28T11:55:00-05:00",
+      "symbol": "SNOW",
+      "strategy": "vwap_reclaim",
+      "direction": "long",
+      "confirmed_at": "2026-12-28T11:55:00-05:00",
+      "observed_at": "2026-12-28T11:55:42.430012-05:00",
+      "signal_lag_seconds": 42.430012,
+      "entry_bar": "2026-12-28T12:00:00-05:00",
+      "prospective": false,
+      "exclusion_reason": "late_discovery_or_entry_cutoff",
+      "entry_proxy": "next five-minute bar open; no fill assumed",
+      "gross_forward_bps": {
+        "5": 14.0121,
+        "15": 18.0156,
+        "30": 19.0165
+      }
+    }
+  ],
+  "summary": [
+    {
+      "strategy": "orb",
+      "horizon_minutes": 5,
+      "observations": 6,
+      "mean_gross_bps": -0.8784,
+      "median_gross_bps": 5.2863,
+      "positive_fraction": 0.5,
+      "cost_sensitivity_bps": {
+        "5": -5.8784,
+        "10": -10.8784,
+        "20": -20.8784
+      }
+    },
+    {
+      "strategy": "orb",
+      "horizon_minutes": 15,
+      "observations": 6,
+      "mean_gross_bps": -13.5564,
+      "median_gross_bps": -18.1518,
+      "positive_fraction": 0.3333333333333333,
+      "cost_sensitivity_bps": {
+        "5": -18.5564,
+        "10": -23.5564,
+        "20": -33.5564
+      }
+    },
+    {
+      "strategy": "orb",
+      "horizon_minutes": 30,
+      "observations": 6,
+      "mean_gross_bps": -39.5697,
+      "median_gross_bps": -43.7572,
+      "positive_fraction": 0.16666666666666666,
+      "cost_sensitivity_bps": {
+        "5": -44.5697,
+        "10": -49.5697,
+        "20": -59.5697
+      }
+    },
+    {
+      "strategy": "vwap_reclaim",
+      "horizon_minutes": 5,
+      "observations": 62,
+      "mean_gross_bps": 1.6452,
+      "median_gross_bps": 0.4221,
+      "positive_fraction": 0.5,
+      "cost_sensitivity_bps": {
+        "5": -3.3548,
+        "10": -8.3548,
+        "20": -18.3548
+      }
+    },
+    {
+      "strategy": "vwap_reclaim",
+      "horizon_minutes": 15,
+      "observations": 61,
+      "mean_gross_bps": 1.5622,
+      "median_gross_bps": -0.7396,
+      "positive_fraction": 0.45901639344262296,
+      "cost_sensitivity_bps": {
+        "5": -3.4378,
+        "10": -8.4378,
+        "20": -18.4378
+      }
+    },
+    {
+      "strategy": "vwap_reclaim",
+      "horizon_minutes": 30,
+      "observations": 59,
+      "mean_gross_bps": -4.6608,
+      "median_gross_bps": -5.9085,
+      "positive_fraction": 0.4067796610169492,
+      "cost_sensitivity_bps": {
+        "5": -9.6608,
+        "10": -14.6608,
+        "20": -24.6608
+      }
+    }
+  ],
+  "limitations": [
+    "IEX covers one exchange; volumes and signals can differ from consolidated data.",
+    "Forward returns use a future bar-open proxy. No fills, spread, fees, short availability or options outcomes are established.",
+    "Cost sensitivity subtracts assumed round-trip basis points; it is not an execution-cost model.",
+    "Signals overlap and are not independent trades. This is a screening experiment; positive gross movement does not establish profitability."
+  ],
+  "baseline": {
+    "protocol": "iex_equity_signal_screen_v1_2026_10_24",
+    "baseline_sha256": "196056acd3e5cf4c03233f318823bd3895c3bce4c9f68bd405333df04f478aff",
+    "files_sha256": {
+      "app/strategies/opening_range_breakout.py": "aa38453f10b7cd3041020e1b71eb26a7746bee8c8327b8d3fb73cc762959dec0",
+      "app/strategies/vwap_strategy.py": "53d4f5d9de51f9a81c1039073829b470e1bc32de49f6b0414c380c190a8ef62f",
+      "app/strategies/strategy_base.py": "ae359b518717f4b7c3afffd0a3a2c34e2deccbfe0d857c4c0edba6040a1ed7d1",
+      "config/ticker_universe.yaml": "92a841bb277eacb605145e96097fb7a123be7a43b107f355265e0540b288f31f",
+      "app/research/equity_observer.py": "f6644ce7a35d09860e83bdac2fee358fcccb313c1160e815efb5cff9267e841a",
+      "app/research/baseline.py": "e7c1db5c90dc8a9ef68d68ced5ef34326b393ecf82b5a9e3cf762e2e8c3b5f56"
+    }
+  },
+  "termination": "scheduled_end",
+  "session_complete": true
+}
